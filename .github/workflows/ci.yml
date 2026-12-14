@@ -1,0 +1,70 @@
+name: Verify Mean-Chord Isoperimetry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip mpmath pytest
+      - name: Layer 1 - Zero-float exact interval verifier (AST 0,0,0)
+        run: python -u verify/verify_zero_float.py
+      - name: Layer 2 - 50-digit mpmath independent cross-check
+        run: python -u verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite (-W error)
+        run: pytest -W error -v tests/test_all.py
+      - name: Layer 5 - Manuscript zero-dash and PDF check
+        run: |
+          python - <<'PY'
+          import pathlib
+          tex = pathlib.Path("paper/main.tex").read_text(encoding="utf-8")
+          for bad, label in [("--", "double-hyphen"), ("\u2014", "em-dash"), ("\u2013", "en-dash")]:
+              assert bad not in tex, f"Found {label} in paper/main.tex"
+          assert pathlib.Path("paper/main.pdf").is_file(), "Missing paper/main.pdf"
+          print("MANUSCRIPT_CHECKS_OK")
+          PY
+
+  lean-formalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Layer 4 - Build Lean 4.36.0 Init-only library and audit axioms
+        working-directory: lean
+        run: |
+          lake build MeanChordIsoperimetry
+          lake env lean AuditAxioms.lean > audit_out.txt
+          cat audit_out.txt
+          python3 - <<'PY'
+          import pathlib, re
+          src = pathlib.Path("MeanChordIsoperimetry.lean").read_text(encoding="utf-8")
+          no_block = re.sub(r"/-.*?-/", "", src, flags=re.S)
+          no_comments = "\n".join(re.sub(r"--.*$", "", l) for l in no_block.splitlines())
+          for forbidden in ["sorry", "admit", "native_decide"]:
+              assert not re.search(rf"\b{forbidden}\b", no_comments), f"Found forbidden token: {forbidden}"
+          audit = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          lines = [l.strip() for l in audit.splitlines() if l.strip()]
+          assert len(lines) == 10, f"Expected 10 audited theorems, got {len(lines)}"
+          for line in lines:
+              if "does not depend on any axioms" in line:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*?)\]", line)
+              assert m, f"Unexpected axiom line: {line}"
+              axioms = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              assert axioms <= allowed, f"Disallowed axioms {axioms} in: {line}"
+          print("LEAN_AXIOM_AUDIT_OK")
+          PY

@@ -1,0 +1,12 @@
+import MeanChordIsoperimetry
+
+#print axioms MeanChordIsoperimetry.beltrami_quartic_factorization
+#print axioms MeanChordIsoperimetry.zero_crossing_rational_margin
+#print axioms MeanChordIsoperimetry.theta_regime_A_cube_bounds
+#print axioms MeanChordIsoperimetry.mode_dominance_regime_I_margin
+#print axioms MeanChordIsoperimetry.integrated_mode2_sign_identity
+#print axioms MeanChordIsoperimetry.integrated_higher_mode_sum_bound
+#print axioms MeanChordIsoperimetry.integrated_higher_mode_p_margin
+#print axioms MeanChordIsoperimetry.landau_pointwise_supercritical
+#print axioms MeanChordIsoperimetry.landau_integrated_supercritical
+#print axioms MeanChordIsoperimetry.mode_dominance_c4_min_exact
