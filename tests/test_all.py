@@ -1,8 +1,8 @@
 """
 Pytest verification suite (run with `pytest -W error`) including adversarial
 negative controls for:
-  "Sharp Mean-Chord Isoperimetric Thresholds and Complete Refutation of
-   Local Circular Stability for p > 2" (Exner-Harrell-Loss 2006 problem).
+  "Sharp Mean-Chord Isoperimetric Thresholds, Local Stability Boundaries,
+   and Tricritical Bifurcations for p > 2" (Exner-Harrell-Loss 2006 problem).
 """
 
 import pathlib
@@ -75,6 +75,7 @@ def test_mode_dominance_negative_control_k2_equality():
 def test_zero_float_crossover_and_integrated():
     vzf.cert_crossover_u_star()
     vzf.cert_integrated_and_landau()
+    vzf.cert_lyapunov_schmidt_symbolic()
 
 
 def test_crossover_negative_control_sign_flip():

@@ -34,19 +34,19 @@
 \maketitle
 
 \begin{abstract}
-We investigate the supercritical ($p > 2$) mean-chord isoperimetric problem for rectifiable closed loops $\Gamma \subset \R^d$ ($d \ge 2$) of fixed length $L$, studied by L\"uk\H{o} (1966), Abrams, Cantarella, Fu, Ghomi, and Howard (2003), Exner (2005), and Exner, Harrell, and Loss (\textit{Lett.\ Math.\ Phys.}\ 75, 2006, 225 to 233). For all $p \le 2$ and all chord arc lengths $u \in (0, L/2]$, the chord $L^p$-mean $I(\Gamma, p, u) = \int_0^L |\Gamma(s+u) - \Gamma(s)|^p \dd s$ is uniquely maximized by the planar circle. In Section~5 of their 2006 paper, Exner, Harrell, and Loss left the supercritical regime $p > 2$ open and asserted, citing their Theorem~5.1, that the circle remains a local maximizer under smooth perturbations for every finite $p < \infty$ and every $u \in (0, L)$.
+We investigate the supercritical ($p > 2$) mean-chord isoperimetric problem for rectifiable closed loops $\Gamma \subset \R^d$ ($d \ge 2$) of fixed length $L$, studied by L\"uk\H{o} (1966), Abrams, Cantarella, Fu, Ghomi, and Howard (2003), Exner (2005), and Exner, Harrell, and Loss (\textit{Lett.\ Math.\ Phys.}\ 75, 2006, 225 to 233). For all $p \in (0, 2]$ and all chord arc lengths $u \in (0, L/2]$, the chord $L^p$-mean $I(\Gamma, p, u) = \int_0^L |\Gamma(s+u) - \Gamma(s)|^p \dd s$ is uniquely maximized by the planar circle (and uniquely minimized for $p < 0$). In Section~5 of their 2006 paper, Exner, Harrell, and Loss left the supercritical regime $p > 2$ open and asserted, citing their Theorem~5.1, that the circle remains a local maximizer under smooth perturbations for every finite $p < \infty$ and every $u \in (0, L)$.
 
 We establish four main results across all ambient dimensions $d \ge 2$ and all $u \in (0, L/2]$:
 (1) \textbf{Exact global antipodal resolution ($u = L/2$):} we prove that $I(\Gamma, p, L/2) \le L^{1+p}/\pi^p$ holds globally for every rectifiable closed loop $\Gamma \subset \R^d$ and all $p \in (0, 3]$, with equality if and only if $\Gamma$ is a planar circle (and reversed inequality for $p < 0$), while failing for all $p > 3$ via explicit real-analytic loops near the circle. Thus the exact global and local antipodal thresholds coincide at $p_{\mathrm{glob}}(L/2) = p_{\mathrm{loc}}(L/2) = 3$, yielding also the sharp $L^3$ moment inequality $\frac{1}{\pi}\int_0^\pi |g(s)|^3 \dd s \le 1$ for anti-periodic $1$-Lipschitz curves $g : \R \to \R^d$ ($d \ge 2$, versus $\pi^3/32$ for $d = 1$). The global proof combines an anti-periodic midpoint reduction, a polar spherical-length inequality in $\R^d$, measure-theoretic symmetric rearrangement, Pontryagin optimality with Beltrami first integral, and a period-function obstruction $\mathcal{P}(\alpha) > \pi/2$ for all $\alpha \in (0, 1)$.
 (2) \textbf{Vacuity diagnosis, complete second variation, and strict $C^1$ local stability boundary:} we prove that the hypothesis of Exner, Harrell, and Loss Theorem~5.1 admits no non-circular unit-speed family (so the theorem is vacuously true and cannot support their prose claim of local circular maximality for all finite $p$). Computing the exact second variation in $\R^d$ across all modes $k \ge 2$, we prove that all out-of-plane modes ($d \ge 3$) are strictly stabilizing for all $p > 0$, that every higher in-plane mode satisfies $p_k(u) > p_2(u) = 3/\sin^2(\pi u/L)$, that the circle is a strict local maximizer in the $C^1$ unit-speed topology (modulo Euclidean isometries and reparametrizations) for all $p \in (0, 3/\sin^2(\pi u/L))$, and that local maximality fails for all $p > p_{\mathrm{loc}}(u) = 3/\sin^2(\pi u/L)$.
-(3) \textbf{Exact Lyapunov-Schmidt tricritical point and subcritical global failure:} performing the complete Lyapunov-Schmidt reduction at criticality $p = p_{\mathrm{loc}}(u)$ (slaving the unique resonant stable mode $\sin(4s)$), we derive the exact effective quartic coefficient
+(3) \textbf{Fourth-order Lyapunov-Schmidt tricritical point and rigorous subcritical global failure:} optimizing the unique quadratically coupled stable mode $\varepsilon^2 b_4 \sin(4s)$ at criticality $p = p_{\mathrm{loc}}(u)$ yields the exact reduced fourth-order coefficient
 \[
 c_4^{\mathrm{eff}}(u) = -\frac{(S^2 - 3)(2S^2 - 3)(14S^2 - 15)(19S^2 - 15)}{324\,S^2(4S^2 - 5)}, \qquad S = \sin\!\left(\frac{\pi u}{L}\right).
 \]
-This reveals an exact algebraic tricritical point $S_{\mathrm{tri}}^2 = 15/19$ ($u_{\mathrm{tri}} = 2\arcsin\sqrt{15/19} \approx 0.6965\pi$ for $L = 2\pi$, $p_{\mathrm{loc}}(u_{\mathrm{tri}}) = 19/5 = 3.8$): for every $u \in (0, u_{\mathrm{tri}})$, the bifurcation is strictly subcritical ($c_4^{\mathrm{eff}}(u) > 0$), proving strictly $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ even across the window $(u_*, u_{\mathrm{tri}})$ where the collapsed needle fails to beat the circle at $p_{\mathrm{loc}}(u)$ (with unique needle crossover $u_* \in [2.071124, 2.071125]$ and functional ratio $I(\Gamma_{\mathrm{needle}}, p_{\mathrm{loc}}(u), u)/I(\Sone, p_{\mathrm{loc}}(u), u) \to \sqrt{e}$ as $u \to 0^+$), whereas for $u \in (u_{\mathrm{tri}}, \pi]$ the bifurcation is strictly supercritical ($c_4^{\mathrm{eff}}(\pi) = -2/81$).
-(4) \textbf{Integrated chord $p$-energy $J_p(\Gamma)$:} in all dimensions $d \ge 2$, the exact $C^1$ local stability threshold of the circle is $p_{\mathrm{loc}}^{\mathrm{int}} = 2\sqrt{3} < p_{\mathrm{needle}}^{\mathrm{int}} \approx 3.572024$, with strict stability of all out-of-plane modes and all higher modes $k \ge 3$ on $(0, 2\sqrt{3}]$, and strictly negative Lyapunov-Schmidt effective quartic coefficient $(55651\sqrt{3} - 96711)/43983 \approx -0.007290 < 0$.
+This reveals an exact algebraic tricritical point $S_{\mathrm{tri}}^2 = 15/19$ ($u_{\mathrm{tri}} = 2\arcsin\sqrt{15/19} \approx 0.6965\pi$ for $L = 2\pi$, $p_{\mathrm{loc}}(u_{\mathrm{tri}}) = 19/5$): for every $u \in (0, u_{\mathrm{tri}})$, $c_4^{\mathrm{eff}}(u) > 0$, and the explicit real-analytic two-harmonic family rigorously proves $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ strictly even across the window $(u_*, u_{\mathrm{tri}})$ where the collapsed needle loses to the circle at $p_{\mathrm{loc}}(u)$ (with unique needle crossover $u_* \in [2.071124, 2.071125]$ and limiting ratio $I(\Gamma_{\mathrm{needle}}, p_{\mathrm{loc}}(u), u) / I(\Sone, p_{\mathrm{loc}}(u), u) \to \sqrt{e}$ as $u \to 0^+$), whereas for $u \in (u_{\mathrm{tri}}, \pi]$ the formal reduced quartic coefficient is strictly negative ($c_4^{\mathrm{eff}}(\pi) = -2/81$).
+(4) \textbf{Integrated chord $p$-energy $J_p(\Gamma)$:} in all dimensions $d \ge 2$, the exact $C^1$ local stability threshold of the circle is $p_{\mathrm{loc}}^{\mathrm{int}} = 2\sqrt{3} < p_{\mathrm{needle}}^{\mathrm{int}} \approx 3.572024$, with strict stability of all out-of-plane modes and all higher modes $k \ge 3$ on $(0, 2\sqrt{3}]$, and strictly negative fourth-order reduced coefficient $(55651\sqrt{3} - 96711)/43983 \approx -0.007290 < 0$.
 
-Compact analytic estimates are certified by an external zero-float dyadic integer-interval verifier with explicit remainder bounds, cross-checked at 50 digits, and supplemented by a Lean~4.36.0 \texttt{Init}-only formalization of the underlying algebraic identities and integer inequalities.
+Compact analytic estimates and the first-principles symbolic derivation of the quartic polynomials are certified by an external zero-float dyadic integer-interval and exact-rational verifier with explicit remainder bounds, cross-checked at 50 digits, and supplemented by a Lean~4.36.0 \texttt{Init}-only formalization of the underlying algebraic identities and integer inequalities.
 \end{abstract}
 
 \section{Introduction and Main Results}\label{sec:intro}
@@ -79,7 +79,7 @@ p_{\mathrm{glob}}(u) := \sup\bigl\{p > 0 : C_L^p(u) \text{ holds for all rectifi
 \end{equation}
 is well defined for each $u \in (0, L/2]$ (with $p_{\mathrm{glob}}(u) \ge 2$ by~\cite{ACFGH2003,EHL2006}), and analogously $p_{\mathrm{glob}}^{\mathrm{int}} := \sup\{p > 0 : J_p(\Gamma) \le J_p(\mathcal{C}_L) \text{ for all such } \Gamma\} \ge 2$. In Section~5 of~\cite{EHL2006}, Exner, Harrell, and Loss showed that $p_{\mathrm{glob}}(u) < \infty$ for every $u \in (0, L/2]$ and tested specific competitors at $u = L/2$: the collapsed double-covered segment (needle) beats the circle for $p > p_{\mathrm{needle}}(\pi) \approx 3.152956$, whereas nearly circular stadia and regular $2m$-gons require larger exponents ($8/(\pi^2 - 8) \approx 4.2790$ and $p = 6$). On the basis of these examples and their Theorem~5.1, they asserted that \textit{``the circle remains a local maximizer of the $p$-mean of the chord, with respect to smooth perturbations, for all finite $p < \infty$''} and concluded that noncircular maximizers for $p > 2$ \textit{``may not bifurcate continuously from the circle, but rather spring from a different geometry altogether''}~\cite[Section~5]{EHL2006}.
 
-In the present paper we resolve the antipodal global problem ($u = L/2$) completely in all dimensions $d \ge 2$, establish the exact $C^1$ local stability boundary $p_{\mathrm{loc}}(u)$ for all $u \in (0, L/2]$ and all $d \ge 2$ while diagnosing the vacuous hypothesis behind~\cite[Theorem~5.1]{EHL2006}, discover an exact algebraic tricritical point via full Lyapunov-Schmidt reduction that proves strict subcritical global failure $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ on $(0, u_{\mathrm{tri}})$, and determine the exact $C^1$ local stability threshold and Lyapunov-Schmidt supercriticality of the integrated energy $J_p$.
+In the present paper we resolve the antipodal global problem ($u = L/2$) completely in all dimensions $d \ge 2$, establish the exact $C^1$ local stability boundary $p_{\mathrm{loc}}(u)$ for all $u \in (0, L/2]$ and all $d \ge 2$ while diagnosing the vacuous hypothesis behind~\cite[Theorem~5.1]{EHL2006}, derive the exact fourth-order Lyapunov-Schmidt normal form and algebraic tricritical point proving strict subcritical global failure $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ on $(0, u_{\mathrm{tri}})$, and determine the exact $C^1$ local stability threshold and fourth-order reduced quartic sign of the integrated energy $J_p$. Subsequent reviews of leaky quantum graphs and geometric spectral optimization~\cite{Exner2008} surveyed the subcritical $p \le 2$ mean-chord theory and its spectral applications, while to our knowledge the supercritical $p > 2$ threshold problem left open in~\cite[Section~5]{EHL2006} has remained unresolved.
 
 \begin{theorem}[Exact global resolution of the antipodal mean-chord problem in $\R^d$]\label{thm:global_antipodal}
 Let $d \ge 2$ and $L > 0$. For every rectifiable closed loop $\Gamma : [0, L] \to \R^d$ of length $L$ parametrized by arc length:
@@ -88,7 +88,7 @@ Let $d \ge 2$ and $L > 0$. For every rectifiable closed loop $\Gamma : [0, L] \t
 \begin{equation}\label{eq:C3_antipodal}
 \int_0^L \left|\Gamma\!\left(s + \frac{L}{2}\right) - \Gamma(s)\right|^p \dd s \le \frac{L^{1+p}}{\pi^p},
 \end{equation}
-with equality if and only if $\Gamma$ is a planar circle of length $L$. For every $p < 0$, the reverse inequality holds with the same equality characterization.
+with equality if and only if $\Gamma$ is a planar circle of length $L$. For every $p < 0$, the reverse inequality holds with the same equality characterization (for $p \le -1$, the integral may be $+\infty$ if antipodal chords vanish, in which case the reverse inequality holds trivially).
 \item[(b)] For every $p > 3$, inequality~\eqref{eq:C3_antipodal} fails: real-analytic planar unit-speed closed loops arbitrarily close to $\mathcal{C}_L$ in $C^\infty$ strictly exceed $L^{1+p}/\pi^p$.
 \end{enumerate}
 Consequently, in every dimension $d \ge 2$, $p_{\mathrm{glob}}(L/2) = p_{\mathrm{loc}}(L/2) = 3$.
@@ -117,7 +117,7 @@ Fix $L = 2\pi$, $d \ge 2$, $u \in (0, \pi]$, and $p > 0$, and let $S := \sin(u/2
 \[
 \frac{1}{2\pi}\int_0^{2\pi} |\partial_s \Theta(\gamma, s)|^2 \dd s = 2\gamma - \gamma^2.
 \]
-Hence no non-circular unit-speed family can be $C^1$ in $\gamma$ at $\gamma = 0$. Theorem~5.1 of~\cite{EHL2006} is therefore vacuously true and does not imply local circular maximality for $p > 2$.
+Hence $\partial_s \Theta(\gamma, \cdot)$ cannot be $C^1$ in $\gamma$ at $\gamma = 0$ in $L^2(0, 2\pi)$, and in particular no non-circular unit-speed family can satisfy the $C^2$ regularity hypothesis in $(\gamma, s)$ of~\cite[Theorem~5.1]{EHL2006}. Theorem~5.1 of~\cite{EHL2006} is therefore vacuously true and does not imply local circular maximality for $p > 2$.
 \item[(b)] \textbf{Exact second variation in $\R^d$:} For any smooth unit-speed closed variation $\Gamma_\varepsilon$ of $\Sone \subset \R^2 \times \{0\}^{d-2}$ with first-order tangent perturbation
 \[
 T_1(s) = -\sum_{k=2}^\infty \bigl(a_k \cos(ks) + b_k \sin(ks)\bigr) N_0(s) + \sum_{k=2}^\infty \bigl(w_k \cos(ks) + z_k \sin(ks)\bigr),
@@ -152,12 +152,12 @@ p_k(u) > p_2(u) = \frac{3}{\sin^2(u/2)}.
 \end{enumerate}
 \end{theorem}
 
-Next, performing the complete Lyapunov-Schmidt reduction at criticality $p = p_{\mathrm{loc}}(u)$ reveals an exact algebraic tricritical point and proves that subcritical global failure occurs across a strictly wider range of chord lengths than the collapsed needle alone detects.
+Next, computing the fourth-order formal Lyapunov-Schmidt reduction at criticality $p = p_{\mathrm{loc}}(u)$ reveals an exact algebraic tricritical point and rigorously proves that subcritical global failure occurs across a strictly wider range of chord lengths than the collapsed needle alone detects.
 
-\begin{theorem}[Lyapunov-Schmidt tricritical point and subcritical global failure]\label{thm:tricritical}
+\begin{theorem}[Fourth-order Lyapunov-Schmidt tricritical point and subcritical global failure]\label{thm:tricritical}
 Fix $L = 2\pi$ and $d \ge 2$.
 \begin{enumerate}
-\item[(a)] \textbf{Complete Lyapunov-Schmidt reduction at $p = p_{\mathrm{loc}}(u) = 3/S^2$:} Consider smooth closed unit-speed perturbations of $\Sone \subset \R^d$ aligned so that the critical mode is $\varepsilon\cos(2s)$ in the in-plane tangent angle. Among all stable modes (in-plane $k \ge 3$ and out-of-plane $k \ge 2$) at order $\varepsilon^2$, the unique mode with nonzero cubic coupling to $\varepsilon\cos(2s)$ is the in-plane harmonic $\varepsilon^2 b_4 \sin(4s)$. Optimizing over $b_4 \in \R$ along the real-analytic closed unit-speed two-harmonic family $\Gamma_{\varepsilon, b_4}'(s) = i e^{i(s + \varepsilon\cos 2s + \varepsilon^2 b_4 \sin 4s)}$ gives the exact reduced expansion
+\item[(a)] \textbf{Fourth-order reduced expansion at $p = p_{\mathrm{loc}}(u) = 3/S^2$:} Consider smooth closed unit-speed perturbations of $\Sone \subset \R^d$ aligned so that the critical mode is $\varepsilon\cos(2s)$ in the in-plane tangent angle. Among all stable modes (in-plane $k \ge 3$ and out-of-plane $k \ge 2$) at order $\varepsilon^2$, the unique mode with nonzero cubic coupling to $\varepsilon\cos(2s)$ is the in-plane harmonic $\varepsilon^2 b_4 \sin(4s)$, whose coupling coefficient $B_4(3/S^2, S)$ is strictly nonzero for every $S \in (0, 1]$. Optimizing over $b_4 \in \R$ along the real-analytic closed unit-speed two-harmonic family $\Gamma_{\varepsilon, b_4}'(s) = i e^{i(s + \varepsilon\cos 2s + \varepsilon^2 b_4 \sin 4s)}$ gives the exact reduced fourth-order expansion
 \begin{equation}\label{eq:LS_expansion}
 \frac{I(\Gamma_{\varepsilon, b_4^*}, 3/S^2, u)}{I(\Sone, 3/S^2, u)}
 = 1 + c_4^{\mathrm{eff}}(u)\,\varepsilon^4 + O(\varepsilon^6),
@@ -167,7 +167,7 @@ where the optimal slaved amplitude and exact effective quartic coefficient are
 b_4^*(u) &= \frac{122 S^4 - 315 S^2 + 225}{72 S^2 (4 S^2 - 5)}, \label{eq:b4_star} \\
 c_4^{\mathrm{eff}}(u) &= -\frac{(S^2 - 3)(2 S^2 - 3)(14 S^2 - 15)(19 S^2 - 15)}{324\, S^2 (4 S^2 - 5)}. \label{eq:c4_eff}
 \end{align}
-\item[(b)] \textbf{Exact tricritical point and strict subcriticality:} On $S^2 \in (0, 1]$, the sign of $c_4^{\mathrm{eff}}(u)$ is determined solely by the factor $-(19 S^2 - 15)$. Thus there is a unique tricritical chord length
+\item[(b)] \textbf{Exact tricritical point and rigorous subcritical global failure:} On $S^2 \in (0, 1]$, the sign of $c_4^{\mathrm{eff}}(u)$ is determined solely by the factor $-(19 S^2 - 15)$. Thus there is a unique tricritical chord length
 \begin{equation}\label{eq:u_tri}
 u_{\mathrm{tri}} := 2\arcsin\!\left(\sqrt{\frac{15}{19}}\right) \in [2.188233, 2.188234],
 \quad \frac{u_{\mathrm{tri}}}{\pi} \approx 0.696536,
@@ -175,11 +175,11 @@ u_{\mathrm{tri}} := 2\arcsin\!\left(\sqrt{\frac{15}{19}}\right) \in [2.188233, 2
 \end{equation}
 such that:
 \begin{itemize}
-\item For every $u \in (0, u_{\mathrm{tri}})$, $c_4^{\mathrm{eff}}(u) > 0$ (strictly subcritical bifurcation). Consequently, $\Gamma_{\varepsilon, b_4^*}$ strictly exceeds $I(\Sone, p_{\mathrm{loc}}(u), u)$ for small $\varepsilon \ne 0$, and by continuity in $p$,
+\item For every $u \in (0, u_{\mathrm{tri}})$, $c_4^{\mathrm{eff}}(u) > 0$. Evaluating on the explicit real-analytic closed unit-speed family $\Gamma_{\varepsilon, b_4^*(u)}$ shows that $I(\Gamma_{\varepsilon, b_4^*(u)}, p_{\mathrm{loc}}(u), u) > I(\Sone, p_{\mathrm{loc}}(u), u)$ for all sufficiently small $\varepsilon \ne 0$, and by continuity in $p$,
 \[
 p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u) \qquad \forall\, u \in (0, u_{\mathrm{tri}}).
 \]
-\item For every $u \in (u_{\mathrm{tri}}, \pi]$, $c_4^{\mathrm{eff}}(u) < 0$ (strictly supercritical bifurcation); at $u = \pi$, $b_4^*(\pi) = -4/9$ and $c_4^{\mathrm{eff}}(\pi) = -2/81$.
+\item For every $u \in (u_{\mathrm{tri}}, \pi]$, $c_4^{\mathrm{eff}}(u) < 0$ (formally supercritical fourth-order normal form; at $u = \pi$, $b_4^*(\pi) = -4/9$ and $c_4^{\mathrm{eff}}(\pi) = -2/81$, consistent with Theorem~\ref{thm:global_antipodal}). We emphasize that while the subcritical inequality $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ for $u < u_{\mathrm{tri}}$ is proved unconditionally by the explicit family $\Gamma_{\varepsilon, b_4^*}$, establishing local maximality right at $p = p_{\mathrm{loc}}(u)$ for $u \in (u_{\mathrm{tri}}, \pi)$ from $c_4^{\mathrm{eff}}(u) < 0$ alone would require an infinite-dimensional Lyapunov-Schmidt reduction and is not claimed here.
 \end{itemize}
 \item[(c)] \textbf{Comparison with the collapsed needle:} For each $u \in (0, \pi]$, there is a unique exponent $p_{\mathrm{needle}}(u) > 2$ at which $I(\Gamma_{\mathrm{needle}}, p, u) = I(\Sone, p, u)$. As $u \to 0^+$, $p_{\mathrm{needle}}(u) \sim \frac{24}{\pi u}$ whereas $p_{\mathrm{loc}}(u) \sim \frac{12}{u^2}$, and the ratio of functional values at criticality satisfies
 \begin{equation}\label{eq:sqrt_e_limit}
@@ -202,12 +202,12 @@ Let $d \ge 2$ and $L > 0$. For the integrated chord $p$-energy $J_p(\Gamma) = \i
 \end{equation}
 which changes sign uniquely at $p_{\mathrm{loc}}^{\mathrm{int}} := 2\sqrt{3} \approx 3.464102$.
 \item[(c)] Every higher in-plane mode $k \ge 3$ has strictly negative second variation for all $p \in (0, 2\sqrt{3}]$. Consequently, $\Sone$ is a strict $C^1$ local maximizer of $J_p$ on $\mathcal{M}_d$ for every $p \in (0, 2\sqrt{3})$, and fails to be a local maximizer for every $p > 2\sqrt{3}$.
-\item[(d)] Performing the complete Lyapunov-Schmidt reduction at $p = 2\sqrt{3}$ (slaving the unique resonant stable mode $\varepsilon^2 b_4 \sin(4s)$) yields optimal amplitude $b_4^{\mathrm{int},*} \approx -0.486996$ and exact effective quartic coefficient
+\item[(d)] Optimizing the unique quadratically coupled stable mode $\varepsilon^2 b_4 \sin(4s)$ in the formal fourth-order Lyapunov-Schmidt reduction at $p = 2\sqrt{3}$ yields optimal amplitude $b_4^{\mathrm{int},*} \approx -0.486996$ and exact effective quartic coefficient
 \begin{equation}\label{eq:landau_J_eff}
 c_4^{\mathrm{int,eff}}(2\sqrt{3})
-= \frac{55651\sqrt{3} - 96711}{43983} \approx -0.00729010 < 0,
+= \frac{55651\sqrt{3} - 96711}{43983} \approx -0.00729010 < 0
 \end{equation}
-so the bifurcation of $J_p$ at $p = 2\sqrt{3}$ is genuinely supercritical (compared with the single-mode ansatz value $(9479\sqrt{3} - 18091)/8775 \approx -0.190643$). Moreover, $p_{\mathrm{loc}}^{\mathrm{int}} = 2\sqrt{3}$ lies strictly below the unique collapsed-needle threshold $p_{\mathrm{needle}}^{\mathrm{int}} \approx 3.572024$.
+(compared with the single-mode ansatz value $(9479\sqrt{3} - 18091)/8775 \approx -0.190643$), giving a strictly negative fourth-order reduced coefficient (formally supercritical). Moreover, $p_{\mathrm{loc}}^{\mathrm{int}} = 2\sqrt{3}$ lies strictly below the unique collapsed-needle threshold $p_{\mathrm{needle}}^{\mathrm{int}} \approx 3.572024$.
 \end{enumerate}
 \end{theorem}
 
@@ -222,17 +222,17 @@ so the bifurcation of $J_p$ at $p = 2\sqrt{3}$ is genuinely supercritical (compa
 
 \subsection{Vacuous hypothesis of Theorem~5.1 of Exner, Harrell, and Loss}
 
-In~\cite[Theorem~5.1]{EHL2006}, the authors consider a family of closed unit-speed loops in $\C$ of the form
-\[
-\Gamma(\gamma, s) = (1 - \gamma) e^{is} + \Theta(\gamma, s), \qquad \gamma \ge 0,
-\]
-where $\Theta(\gamma, \cdot)$ is orthogonal to $e^{is}$ in $L^2(0, 2\pi)$ for each $\gamma$, and assume that $\Theta$ is $C^2$ in $(\gamma, s)$ down to $\gamma = 0$. Since $\Theta(\gamma, \cdot) \perp e^{is}$, its derivative $\partial_s \Theta(\gamma, \cdot)$ is also orthogonal to $e^{is}$. The unit-speed Parseval identity $\frac{1}{2\pi}\int_0^{2\pi} |\partial_s \Gamma(\gamma, s)|^2 \dd s = 1$ therefore yields
+In~\cite[Section~5]{EHL2006} (see also~\texttt{arXiv:math-ph/0508060}), the authors write verbatim: \textit{``Indeed, the circle remains a local maximizer of the $p$-mean of the chord, with respect to smooth perturbations, for all finite $p < \infty$, in a sense made precise in the following theorem.''} Their Theorem~5.1 then states verbatim:
+\begin{quote}\small
+\textit{Let $\Gamma(\gamma, s)$ be a closed curve in $\C$ parametrized by arc length $s$, of the form $(1 - \gamma) e^{is} + \Theta(\gamma, s)$, where $\gamma \ge 0$. Suppose that $\Theta$ is smooth (say, $C^2$ in $\gamma$ and $s$), and that for each $\gamma$, $\Theta(\gamma, s)$ is orthogonal to $e^{is}$. Then $\Gamma(0, s)$ is a circle of radius $1$, and for any $u$, $0 < u < 2\pi$, $\left.\partial_\gamma I(\Gamma(\gamma), p, u)\right|_{\gamma=0} < 0$.}
+\end{quote}
+Because $\Theta(\gamma, \cdot) \perp e^{is}$ in $L^2(0, 2\pi)$, its derivative $\partial_s \Theta(\gamma, \cdot)$ is also orthogonal to $e^{is}$. The unit-speed Parseval identity $\frac{1}{2\pi}\int_0^{2\pi} |\partial_s \Gamma(\gamma, s)|^2 \dd s = 1$ therefore yields
 \begin{equation}\label{eq:vacuous}
 (1 - \gamma)^2 + \frac{1}{2\pi}\int_0^{2\pi} |\partial_s \Theta(\gamma, s)|^2 \dd s = 1
 \quad \Longrightarrow \quad
 \frac{1}{2\pi}\int_0^{2\pi} |\partial_s \Theta(\gamma, s)|^2 \dd s = 2\gamma - \gamma^2.
 \end{equation}
-At $\gamma = 0$, \eqref{eq:vacuous} forces $\partial_s \Theta(0, s) \equiv 0$, so $\Theta(0, \cdot)$ is constant. If $\Theta$ were $C^1$ in $\gamma$ at $\gamma = 0$, then $\partial_s \Theta(\gamma, s) = O(\gamma)$ uniformly in $s$, making the left-hand side of~\eqref{eq:vacuous} $O(\gamma^2)$, which contradicts $2\gamma - \gamma^2 = 2\gamma + O(\gamma^2)$ for $\gamma > 0$. Thus no non-circular unit-speed family satisfies the hypotheses of~\cite[Theorem~5.1]{EHL2006}. In any genuine smooth unit-speed variation parametrized by amplitude $\varepsilon$, the $e^{is}$ coefficient contracts quadratically ($1 - c\varepsilon^2$) while orthogonal modes enter linearly ($\varepsilon \propto \sqrt{\gamma}$); differentiating with respect to $\gamma$ as if $\Theta$ were smooth in $\gamma$ drops the positive $p(p-2)A^2$ term in~\eqref{eq:master_2ndvar} below. This proves Theorem~\ref{thm:spectral_refutation}(a).
+At $\gamma = 0$, \eqref{eq:vacuous} forces $\partial_s \Theta(0, s) \equiv 0$. If $\partial_s \Theta(\gamma, \cdot)$ were $C^1$ in $\gamma$ at $\gamma = 0$ in $L^2(0, 2\pi)$ (which holds in particular whenever $\Theta \in C^2([0, \gamma_0] \times \R/2\pi\Z)$), then $\|\partial_s \Theta(\gamma, \cdot)\|_{L^2} = O(\gamma)$, making the left-hand side of~\eqref{eq:vacuous} $O(\gamma^2)$, which contradicts $2\gamma - \gamma^2 = 2\gamma + O(\gamma^2)$ for $\gamma > 0$. Thus no non-circular unit-speed family satisfies the hypotheses of~\cite[Theorem~5.1]{EHL2006}. In any genuine smooth unit-speed variation parametrized by amplitude $\varepsilon$, the $e^{is}$ Fourier coefficient contracts quadratically ($1 - c\varepsilon^2$) while orthogonal modes enter linearly ($\|\partial_s \Theta\|_{L^2} = \Theta(\varepsilon) = \Theta(\sqrt{\gamma})$); differentiating with respect to the smooth parameter $\varepsilon$ yields vanishing first variation and the exact second variation~\eqref{eq:master_2ndvar} below. This proves Theorem~\ref{thm:spectral_refutation}(a).
 
 \subsection{Exact second variation in \texorpdfstring{$\R^d$ ($d \ge 2$)}{Rd (d >= 2)}}
 
@@ -332,7 +332,17 @@ c_5(a) &:= -\frac{Q_5(a)}{10!} = -\frac{4(8a^2 + 3)}{4725}\Psi(a), \\
 c_6(a) &:= \frac{Q_6(a)}{12!} = \frac{2(7a^4 + 5a^2 + 1)}{14175}\Psi(a) > 0, \\
 c_7(a) &:= -\frac{Q_7(a)}{14!} = -\frac{4(76a^6 + 73a^4 + 31a^2 + 4)}{3274425}\Psi(a).
 \end{align*}
-For $|\tau| \le 1/3$ and $m \ge 5$, $|h_m''(\tau)| \le (4/3)^{2m}(5m^2 + \frac{21}{2}m + 4) \le 8m^2(4/3)^{2m}$, so $|F_m''(\tau)| \le 17m^2(4/3)^{2m}$ and Taylor's theorem gives $|F_m(a)/a^2| \le \frac{17}{2}m^2(4/3)^{2m}$. For $m \ge 8$, the remaining terms in $Q_m(a)$ contribute at most $\frac{1}{8}m^2(8/3)^{2m}$, yielding $|Q_m(a)| \le \frac{9}{4}m^2(8/3)^{2m}$. Hence on $\xi \in (0, 6/5]$, the tail $\sum_{m=8}^\infty |Q_m(a)|\xi^{2m-8}/(2m)!$ is bounded by $T_8/(1 - r_8)$ with $T_8 = \frac{9 \cdot 64 \cdot 8^{16} \cdot 6^8}{4 \cdot 3^{16} \cdot 5^8 \cdot 16!}$ and $r_8 = 18/425 < 1$. Dropping $c_6 \xi^4 > 0$ and using $76/729 + 73/81 + 31/9 + 4 < 9$ yields
+Differentiating $h_m(\tau) = (1 + 3\tau + 2\tau^2)(1-\tau)^{2m}$ twice yields
+\[
+h_m''(\tau) = (1-\tau)^{2m-2}\Bigl[4(1-\tau)^2 - 4m(3+4\tau)(1-\tau) + 2m(2m-1)(1+3\tau+2\tau^2)\Bigr].
+\]
+For $|\tau| \le 1/3$, we have $1-\tau \in [2/3, 4/3]$, $3+4\tau \le 13/3$, $1+3\tau+2\tau^2 \le 20/9$, and $(1-\tau)^{2m-2} \le \frac{9}{16}(4/3)^{2m}$, whence
+\[
+|h_m''(\tau)| \le \frac{9}{16}\left(\frac{4}{3}\right)^{2m}\left(\frac{64}{9} + \frac{208}{9}m + \frac{80}{9}m^2\right)
+= (5m^2 + 13m + 4)\left(\frac{4}{3}\right)^{2m}
+\le 8m^2\left(\frac{4}{3}\right)^{2m}
+\]
+for all $m \ge 5$. Since $F_m''(\tau) = h_m''(\tau) + h_m''(-\tau) + 4$, this gives $|F_m''(\tau)| \le 17m^2(4/3)^{2m}$. Because $F_m(0) = F_m'(0) = 0$, Taylor's theorem yields $|F_m(a)/a^2| \le \frac{17}{2}m^2(4/3)^{2m}$, and hence $|2^{2m-2} F_m(a)/a^2| \le \frac{17}{8}m^2(8/3)^{2m}$. For $m \ge 8$ and $a \in (0, 1/3]$, the remaining two terms of $Q_m(a) = P_m(a)/a^4$ contribute at most $81\bigl(\frac{1}{2}(2/3)^{2m} + \frac{1}{8}(4/3)^{2m}\bigr) \le \frac{1}{8}m^2(8/3)^{2m}$, so $|Q_m(a)| \le \frac{9}{4}m^2(8/3)^{2m}$. Hence on $\xi \in (0, 6/5]$, the tail $\sum_{m=8}^\infty |Q_m(a)|\xi^{2m-8}/(2m)!$ is bounded by $T_8/(1 - r_8)$ with $T_8 = \frac{9 \cdot 64 \cdot 8^{16} \cdot 6^8}{4 \cdot 3^{16} \cdot 5^8 \cdot 16!}$ and $r_8 = 18/425 < 1$. Dropping $c_6 \xi^4 > 0$ and using $76/729 + 73/81 + 31/9 + 4 < 9$ yields
 \[
 \frac{D(\xi, a)}{\xi^8} \ge \frac{320}{729}\left(\frac{1}{45} - \frac{4 \cdot 35 \cdot 36}{9 \cdot 4725 \cdot 25} - \frac{4 \cdot 9 \cdot 6^6}{3274425 \cdot 5^6}\right) - \frac{T_8}{1 - r_8} > 0.007457 > 0.
 \]
@@ -342,28 +352,40 @@ Adaptive 2D dyadic interval subdivision using the entire $\mathrm{sinc}$ enclosu
 
 \subsection{Proof of strict \texorpdfstring{$C^1$}{C1} local maximality below threshold}
 
+We first record the $C^1$ slice alignment lemma modulo Euclidean isometries and arc-length shifts.
+
+\begin{lemma}[$C^1$ slice alignment near $\Sone$]\label{lem:slice}
+There exist $\delta_1, C_0 > 0$ such that every $\Gamma \in \mathcal{M}_d$ with $\mathrm{dist}_{C^1}(\Gamma, \Sone) < \delta_1$ admits $R \in \mathrm{O}(d)$, $x_0 \in \R^d$, and $s_0 \in \R/2\pi\Z$ such that the aligned loop $\widetilde{\Gamma}(s) := R\Gamma(s + s_0) + x_0$ satisfies $\|\widetilde{\Gamma} - \Sone\|_{C^1} \le C_0\,\mathrm{dist}_{C^1}(\Gamma, \Sone)$, $\int_0^{2\pi} \widetilde{\Gamma}(s)\dd s = 0$, and its tangent $\widetilde{T} = \widetilde{\Gamma}'$ has vanishing rigid-motion projections:
+\begin{equation}\label{eq:slice_conds}
+\int_0^{2\pi} \widetilde{T}(s) \cdot N_0(s)\dd s = 0,
+\qquad
+\int_0^{2\pi} \widetilde{T}_j(s)\cos s\dd s = \int_0^{2\pi} \widetilde{T}_j(s)\sin s\dd s = 0 \quad (3 \le j \le d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After an initial rigid motion and shift realizing $\mathrm{dist}_{C^1}(\Gamma, \Sone)$ up to a factor of $2$, we may assume $\|\Gamma - \Sone\|_{C^1} < 2\delta_1$ and $\int_0^{2\pi} \Gamma\dd s = 0$. Note that an in-plane rotation $R_\theta \in \mathrm{SO}(2) \times \{I_{d-2}\}$ and an arc-length shift $s \mapsto s - \theta$ fix $\Sone$ jointly; to eliminate this one-dimensional isotropy redundancy, fix $s_0 = 0$ and restrict $R \in \mathrm{SO}(d)$ to the $(2d - 3)$-dimensional submanifold $\mathcal{S} = \{\exp(A) : A \in \mathfrak{so}(d),\; A_{ij} = 0 \text{ for } i, j \ge 3\}$, parametrized near $I_d$ by $\theta \in \R$ (the $(1,2)$ entry generating in-plane rotation) and $p_j, q_j \in \R$ ($3 \le j \le d$, the $(j,1)$ and $(j,2)$ entries generating tilts out of the $(x_1, x_2)$-plane). Define $\Phi : \mathcal{S} \times C^0(\R/2\pi\Z, \R^d) \to \R^{2d-3}$ by the $2d-3$ integrals in~\eqref{eq:slice_conds} evaluated on $R T$. At $(I_d, T_0)$, $\Phi(I_d, T_0) = 0$ and a direct calculation using $T_0(s) = (-\sin s, \cos s, 0, \dots, 0)$ and $N_0(s) = (\cos s, \sin s, 0, \dots, 0)$ shows that the differential $D_R \Phi(I_d, T_0)$ is diagonal with entries $-2\pi$ on $\theta$, $-\pi$ on each $p_j$ (paired with $\sin s$), and $+\pi$ on each $q_j$ (paired with $\cos s$), hence invertible. The implicit function theorem yields a smooth map $T \mapsto R(T) \in \mathcal{S}$ near $T_0$ with $\Phi(R(T), T) = 0$ and $\|R(T) - I_d\| \le C\|T - T_0\|_\infty$, establishing the lemma.
+\end{proof}
+
 \begin{proposition}[Strict $C^1$ local maximality on $\mathcal{M}_d$]\label{prop:C1_local}
 Fix $d \ge 2$ and $u \in (0, \pi]$. For every $p \in (0, p_{\mathrm{loc}}(u))$, $\Sone$ is a strict $C^1$ local maximizer of $I(\cdot, p, u)$ on $\mathcal{M}_d$. Likewise, for every $p \in (0, 2\sqrt{3})$, $\Sone$ is a strict $C^1$ local maximizer of $J_p$ on $\mathcal{M}_d$.
 \end{proposition}
 
 \begin{proof}
-Let $\Gamma \in \mathcal{M}_d$ have $\mathrm{dist}_{C^1}(\Gamma, \Sone)$ small. By standard implicit-function slice alignment near $\Sone$ under $\mathrm{SE}(d) \times \Sone$, we may apply a rigid motion and arc-length shift so that the tangent vector $T(s) = \Gamma'(s)$ satisfies $\|T - T_0\|_\infty \le \delta_0 < 1/4$ and the rigid-motion modes vanish: the $k = 0$ Fourier mode of $T \cdot N_0$ is $0$ (fixing planar rotation) and the $k = 1$ Fourier modes of the out-of-plane component of $T$ are $0$ (fixing 3D tilts in $\R^d$), while $\int_0^{2\pi} \Gamma(s)\dd s = 0$ (fixing translation).
-
-Write $T(s) = \sqrt{1 - |v(s)|^2}\, T_0(s) + v(s)$, where $v(s) \perp T_0(s)$ pointwise and $\|v\|_\infty \le \delta_0 < 1/4$. Since $1 - \sqrt{1 - |v|^2} = \frac{1}{2}|v|^2 + r_4(v)$ with $|r_4(v)| \le |v|^4$, closure $\int_0^{2\pi} T(s)\dd s = 0$ forces
+Let $\Gamma \in \mathcal{M}_d$ have $\mathrm{dist}_{C^1}(\Gamma, \Sone) < \delta_1$, and apply Lemma~\ref{lem:slice} so that $T = \Gamma'$ satisfies $\|T - T_0\|_\infty \le \delta_0 < 1/4$ and~\eqref{eq:slice_conds}. Write $T(s) = \sqrt{1 - |v(s)|^2}\, T_0(s) + v(s)$, where $v(s) \perp T_0(s)$ pointwise and $\|v\|_\infty \le \delta_0 < 1/4$. Since $1 - \sqrt{1 - |v|^2} = \frac{1}{2}|v|^2 + r_4(v)$ with $|r_4(v)| \le |v|^4$, closure $\int_0^{2\pi} T(s)\dd s = 0$ yields
 \[
 \int_0^{2\pi} v(s)\dd s = \int_0^{2\pi} \bigl(1 - \sqrt{1 - |v(s)|^2}\bigr) T_0(s)\dd s = O(\|v\|_{L^2}^2).
 \]
-Consequently, decomposing $v = \tilde{v} + v_{\mathrm{cl}}$ where $v_{\mathrm{cl}}$ is the finite-dimensional projection onto the closure-forbidden modes ($k = 1$ of $v \cdot N_0$ and $k = 0$ of the out-of-plane component), we have $\|v_{\mathrm{cl}}\|_\infty \le C_1 \|v\|_{L^2}^2 \le C_1 \sqrt{2\pi}\,\|v\|_\infty \|v\|_{L^2}$. Note also that $\tilde{v}$ consists solely of admissible modes $k \ge 2$, and $\|\tilde{v}\|_{L^2}^2 = \|v\|_{L^2}^2 - \|v_{\mathrm{cl}}\|_{L^2}^2 = (1 + O(\|v\|_\infty^2))\|v\|_{L^2}^2$.
+Decomposing $v = \tilde{v} + v_{\mathrm{cl}}$ where $v_{\mathrm{cl}}$ is the finite-dimensional projection onto the closure-forbidden modes ($k = 1$ of $v \cdot N_0$ and $k = 0$ of the out-of-plane component), we have $\|v_{\mathrm{cl}}\|_\infty \le C_1 \|v\|_{L^2}^2 \le C_1\sqrt{2\pi}\|v\|_\infty\|v\|_{L^2}$, while $\tilde{v}$ consists solely of admissible modes $k \ge 2$ with $\|\tilde{v}\|_{L^2}^2 = \|v\|_{L^2}^2 + O(\|v\|_\infty^2\|v\|_{L^2}^2)$.
 
-Now write $T - T_0 = \tilde{v} - \frac{1}{2}|\tilde{v}|^2 T_0 + R_T$, where
-\[
-R_T := v_{\mathrm{cl}} - \frac{1}{2}\bigl(|v|^2 - |\tilde{v}|^2\bigr) T_0 - r_4(v) T_0
-\]
-satisfies $\|R_T\|_{L^2} \le C_2 \|v\|_\infty \|v\|_{L^2}$. Let $\Delta(s) := D(s) - D_0(s) = \int_s^{s+u} (T(\tau) - T_0(\tau))\dd\tau$. Then $|\Delta(s)| \le u \|T - T_0\|_\infty \le 2u \|v\|_\infty$ pointwise, and by Minkowski's inequality $\|\Delta\|_{L^2} \le u \|T - T_0\|_{L^2} \le 2u \|v\|_{L^2}$. Write
-\[
-\frac{|D(s)|^2}{4S^2} = 1 + \frac{2 D_0(s) \cdot \Delta(s) + |\Delta(s)|^2}{4S^2} =: 1 + \rho(s).
-\]
-Since $u / (2S) \le \pi/2$ uniformly for $u \in (0, \pi]$, $|\rho(s)| \le C_3 \|v\|_\infty \le 1/2$ for $\delta_0$ sufficiently small. Expanding $(1 + \rho)^{p/2} = 1 + \frac{p}{2}\rho + \frac{p(p-2)}{8}\rho^2 + O(|\rho|^3)$ with uniform constant depending only on $p$, and separating the main quadratic terms in $\tilde{v}$ from the $R_T$ and cubic terms, every remainder integrates to at most $C(p)\|v\|_\infty \|v\|_{L^2}^2$ uniformly in $u \in (0, \pi]$! Specifically,
+Let $\Delta(s) := D(s) - D_0(s) = \int_s^{s+u} (T(\tau) - T_0(\tau))\dd\tau$. By the exact Parseval and integration-by-parts identity from~\eqref{eq:D0D2_exact} (valid for any periodic $T - T_0$),
+\begin{align}\label{eq:exact_D0_Delta}
+\frac{1}{2\pi}\int_0^{2\pi} \frac{D_0(s) \cdot \Delta(s)}{4S^2}\dd s
+&= \frac{1}{2\pi}\int_0^{2\pi} T_0(s) \cdot \bigl(T(s) - T_0(s)\bigr)\dd s \nonumber \\
+&= -\frac{1}{2\pi}\int_0^{2\pi} \bigl(1 - \sqrt{1 - |v(s)|^2}\bigr)\dd s
+= -\frac{1}{4\pi}\|\tilde{v}\|_{L^2}^2 + O(\|v\|_\infty^2\|v\|_{L^2}^2).
+\end{align}
+Moreover, letting $\Delta_1(s) := \int_s^{s+u} \tilde{v}(\tau)\dd\tau$, we have $|\Delta(s)| \le 2u\|v\|_\infty$, $\|\Delta\|_{L^2} \le 2u\|v\|_{L^2}$, and $\|\Delta - \Delta_1\|_{L^2} \le C_2 u \|v\|_\infty \|v\|_{L^2}$. Writing $\frac{|D(s)|^2}{4S^2} = 1 + \rho(s)$ with $\rho(s) := \frac{2 D_0(s)\cdot\Delta(s) + |\Delta(s)|^2}{4S^2}$, the uniform bound $u/(2S) \le \pi/2$ on $(0, \pi]$ gives $|\rho(s)| \le C_3\|v\|_\infty \le 1/2$ for $\delta_0$ small. Expanding $(1 + \rho)^{p/2} = 1 + \frac{p}{2}\rho + \frac{p(p-2)}{8}\rho^2 + O(|\rho|^3)$ with constant depending only on $p$, inserting~\eqref{eq:exact_D0_Delta} into the linear $\frac{p}{2}\rho$ average, and replacing $\Delta$ by $\Delta_1$ in the quadratic terms $|\Delta|^2$ and $(D_0 \cdot \Delta)^2$ yields an error bounded by $C(p)\|v\|_\infty\|v\|_{L^2}^2$ uniformly in $u \in (0, \pi]$:
 \begin{equation}\label{eq:C1_expand}
 \frac{I(\Gamma, p, u) - I(\Sone, p, u)}{I(\Sone, p, u)}
 = \frac{1}{2}\mathcal{H}_{p, u}(\tilde{v}, \tilde{v}) + E(\Gamma, p, u),
@@ -371,7 +393,7 @@ Since $u / (2S) \le \pi/2$ uniformly for $u \in (0, \pi]$, $|\rho(s)| \le C_3 \|
 \end{equation}
 where $\mathcal{H}_{p, u}(\tilde{v}, \tilde{v})$ is the diagonal quadratic form~\eqref{eq:second_var_full} evaluated on $\tilde{v}$.
 
-For $0 < p < p_{\mathrm{loc}}(u)$, we have $Q_k^{\parallel}(p, u) < 0$ and $Q_k^{\perp}(p, u) < 0$ for every $k \ge 2$ by Theorem~\ref{thm:spectral_refutation}(c), and $\lim_{k\to\infty} Q_k^{\parallel}(p, u) = \lim_{k\to\infty} Q_k^{\perp}(p, u) = -p/2 < 0$. Hence $\kappa(p, u) := -\sup_{k \ge 2} \max(Q_k^{\parallel}(p, u), Q_k^{\perp}(p, u)) > 0$, giving $\mathcal{H}_{p,u}(\tilde{v}, \tilde{v}) \le -\frac{\kappa(p, u)}{\pi}\|\tilde{v}\|_{L^2}^2$. Substituting into~\eqref{eq:C1_expand} shows $I(\Gamma, p, u) < I(\Sone, p, u)$ whenever $0 < \|v\|_\infty$ is sufficiently small (if $\|v\|_{L^2} = 0$, then $T \equiv T_0$ and $\Gamma = \Sone$). For $J_p(\Gamma)$ with $0 < p < 2\sqrt{3}$, integrating~\eqref{eq:C1_expand} against $I(\Sone, p, u) = 2\pi(2\sin(u/2))^p$ over $u \in (0, \pi]$ preserves the uniform remainder $C(p)\|v\|_\infty\|v\|_{L^2}^2$, while Theorem~\ref{thm:integrated}(a,b,c) together with $\lim_{k\to\infty}\mathcal{Q}_k^{\bullet}(p) = -p/2 < 0$ gives uniform coercivity $\kappa_{\mathrm{int}}(p) > 0$, establishing strict $C^1$ local maximality of $\Sone$ for $J_p$ as well.
+For $0 < p < p_{\mathrm{loc}}(u)$, Theorem~\ref{thm:spectral_refutation}(c) gives $Q_k^{\parallel}(p, u) < 0$ and $Q_k^{\perp}(p, u) < 0$ for every $k \ge 2$, while both $Q_k^{\parallel}(p, u)$ and $Q_k^{\perp}(p, u)$ converge to $-p/2 < 0$ as $k \to \infty$. Hence $\kappa(p, u) := -\sup_{k \ge 2} \max\bigl(Q_k^{\parallel}(p, u), Q_k^{\perp}(p, u)\bigr)$ is strictly positive, giving $\mathcal{H}_{p,u}(\tilde{v}, \tilde{v}) \le -\frac{\kappa(p, u)}{\pi}\|\tilde{v}\|_{L^2}^2$, so~\eqref{eq:C1_expand} forces $I(\Gamma, p, u) < I(\Sone, p, u)$ whenever $0 < \|v\|_\infty$ is sufficiently small (if $\|v\|_{L^2} = 0$, then $T \equiv T_0$ and $\Gamma = \Sone$). For $J_p(\Gamma)$ with $0 < p < 2\sqrt{3}$, integrating~\eqref{eq:C1_expand} against $I(\Sone, p, u) = 2\pi(2\sin(u/2))^p$ over $u \in (0, \pi]$ preserves the uniform remainder $C(p)\|v\|_\infty\|v\|_{L^2}^2$. Furthermore, since $|c_k^{\pm}(2t)| = \bigl|\frac{\sin((k\pm 1)t)}{k\pm 1}\bigr| \le t \le \frac{\pi}{2}\sin t$ and $\bigl|\frac{\sin(kt)}{k}\bigr| \le \frac{\pi}{2}\sin t$, both $Q_k^{\parallel}(p, 2t)$ and $Q_k^{\perp}(p, 2t)$ are uniformly bounded on $\Z_{\ge 2} \times (0, \pi/2]$ by a constant depending only on $p$, and converge pointwise to $-p/2$ as $k \to \infty$ for every $t \in (0, \pi/2]$. By the dominated convergence theorem against the integrable weight $\sin^p t$ (valid for all $p > 0$, including $p \in (0, 1]$), both $\mathcal{Q}_k^{\parallel}(p)$ and $\mathcal{Q}_k^{\perp}(p)$ converge to $-p/2 < 0$ as $k \to \infty$. Combined with Theorem~\ref{thm:integrated}(a,b,c), this yields uniform coercivity $\kappa_{\mathrm{int}}(p) > 0$ and establishes strict $C^1$ local maximality of $\Sone$ for $J_p$ on $(0, 2\sqrt{3})$.
 \end{proof}
 
 Finally, for $p > p_{\mathrm{loc}}(u)$, the planar family $\Gamma_\varepsilon'(s) = i e^{i(s + \varepsilon\cos 2s)}$ is real-analytic, unit-speed, and closed for every $\varepsilon \in \R$ by the Jacobi-Anger expansion $e^{i\varepsilon\cos 2s} = \sum_{m \in \Z} i^m J_m(\varepsilon) e^{2ims}$ (since $2m + 1 \ne 0$ for all $m \in \Z$), with $\frac{I(\Gamma_\varepsilon, p, u)}{I(\Sone, p, u)} = 1 + \frac{p S^2(p S^2 - 3)}{9}\varepsilon^2 + O(\varepsilon^4) > 1$ for small $\varepsilon \ne 0$. This completes the proof of Theorem~\ref{thm:spectral_refutation}.
@@ -424,7 +446,9 @@ Let $r^* : [0, \pi] \to (0, \infty)$ be the symmetric equimeasurable rearrangeme
 \end{equation}
 
 \begin{proof}[Proof of~\eqref{eq:rearrangement_ineq}]
-Let $\mathrm{d}\mu = \mu'(y)\dd y + \mathrm{d}\mu_s$ be the Lebesgue decomposition of the pushforward measure $\mu = r_\# \mathcal{L}^1|_{[0,\pi]} = (r^*)_\# \mathcal{L}^1|_{[0,\pi]}$ on $[r_{\min}, r_{\max}]$ into its absolutely continuous part $\mu'(y)\dd y$ and its singular part $\mathrm{d}\mu_s$ (supported on a Borel set $N$ of Lebesgue measure zero, encompassing both atoms/plateaus and any singular-continuous Cantor part). By Federer's coarea formula, $\int_{r^{-1}(N)} |r'(s)|\dd s = \int_N \mathcal{H}^0(r^{-1}(y))\dd y = 0$, so $r' = 0$ a.e.\ on $r^{-1}(N)$, and similarly $(r^*)' = 0$ a.e.\ on $(r^*)^{-1}(N)$. Hence $\sqrt{1 - (r')^2} = \sqrt{1 - ((r^*)')^2} = 1$ a.e.\ on the singular preimages, and both $r$ and $r^*$ contribute the exact same integral $\int_N y^{-1}\dd\mu_s(y)$ there. Furthermore, on $Z := \{s \in [0, \pi] \setminus r^{-1}(N) : r'(s) = 0\}$, the coarea formula gives $|r(Z)| = 0$, so $r(Z)$ has $\mu$-measure zero (since $r(Z) \cap N = \emptyset$), whence $|Z| = 0$.
+We first prove directly that $r^*$ is $1$-Lipschitz on $[0, \pi/2]$ (ruling out any jump or singular-continuous Cantor part of $r^*$). Choose $s_{\min}, s_{\max} \in [0, \pi)$ achieving $r_{\min} := \min r$ and $r_{\max} := \max r$. By $\pi$-periodicity, the circle $\R/\pi\Z$ splits into two disjoint open arcs joining $s_{\min}$ and $s_{\max}$. For any $r_{\min} \le y_1 < y_2 \le r_{\max}$, the intermediate value theorem produces on each arc a minimal subinterval where $r$ traverses from $y_1$ to $y_2$; since $|r'| \le 1$ a.e., each subinterval has length at least $y_2 - y_1$, so $\mu(y_2) - \mu(y_1) = |\{s \in [0, \pi] : y_1 \le r(s) < y_2\}| \ge 2(y_2 - y_1)$. Because $r^* : [0, \pi/2] \to [r_{\min}, r_{\max}]$ is the non-decreasing generalized inverse of $\frac{1}{2}\mu$, it follows directly that $0 \le r^*(t_2) - r^*(t_1) \le t_2 - t_1$ for all $0 \le t_1 \le t_2 \le \pi/2$. Hence $r^* \in W^{1,\infty}([0, \pi/2])$ with $0 \le (r^*)' \le 1$ a.e.
+
+Now let $\mathrm{d}\mu = \mu'(y)\dd y + \mathrm{d}\mu_s$ be the Lebesgue decomposition of the pushforward measure $\mu = r_\# \mathcal{L}^1|_{[0,\pi]} = (r^*)_\# \mathcal{L}^1|_{[0,\pi]}$ on $[r_{\min}, r_{\max}]$ into its absolutely continuous part $\mu'(y)\dd y$ and its singular part $\mathrm{d}\mu_s$ (supported on a Borel set $N$ of Lebesgue measure zero, encompassing both atoms/plateaus and any singular-continuous Cantor part of $\mu$). By Federer's coarea formula, $\int_{r^{-1}(N)} |r'(s)|\dd s = \int_N \mathcal{H}^0(r^{-1}(y))\dd y = 0$, so $r' = 0$ a.e.\ on $r^{-1}(N)$, and similarly $(r^*)' = 0$ a.e.\ on $(r^*)^{-1}(N)$. Hence $\sqrt{1 - (r')^2} = \sqrt{1 - ((r^*)')^2} = 1$ a.e.\ on the singular preimages, and both $r$ and $r^*$ contribute the exact same integral $\int_N y^{-1}\dd\mu_s(y)$ there. Furthermore, on $Z := \{s \in [0, \pi] \setminus r^{-1}(N) : r'(s) = 0\}$, the coarea formula gives $|r(Z)| = 0$, so $r(Z)$ has $\mu$-measure zero (since $r(Z) \cap N = \emptyset$), whence $|Z| = 0$.
 
 On the remaining set $\{r' \ne 0\}$, the coarea formula expresses the integral over level sets $E_y := \{s \in [0, \pi) : r(s) = y\}$:
 \[
@@ -462,7 +486,7 @@ Since $r \equiv 1$ is admissible, $M \ge \pi/2$. Take a maximizing sequence $\{r
 
 The constraint must be active: if $\int_0^{\pi/2} \frac{\sqrt{1-r'^2}}{r}\dd s > \pi/2$, shifting $r \mapsto r + \delta$ for small $\delta > 0$ preserves $r'$ and admissibility while strictly increasing $\int_0^{\pi/2} r^3\dd s$.
 
-Formulate~\eqref{eq:1D_var} as a fixed-horizon optimal control problem with two states $(r, y)$ satisfying $r' = v \in [0, 1]$ (free endpoints $r(0), r(\pi/2) > 0$) and auxiliary state $y' = \frac{\sqrt{1-v^2}}{r}$ with fixed endpoints $y(0) = 0, y(\pi/2) = \pi/2$, maximizing $\int_0^{\pi/2} r^3\dd s$. Because the control set $[0, 1]$ is compact and the dynamics and running cost are continuous on $[r_*/2, 2 + \pi/2] \times [0, 1]$ and $C^\infty$ in $(r, y)$ (no differentiability in $v$ is required), the Pontryagin Maximum Principle~\cite[Theorem~22.26]{Clarke2013} provides multipliers $(\lambda_0, p_y) \ne (0, 0)$ with $\lambda_0 \ge 0$ and $p_y \equiv \lambda \in \R$ constant (since $H$ is independent of $y$), together with an absolutely continuous costate $p_r : [0, \pi/2] \to \R$ satisfying $p_r(0) = p_r(\pi/2) = 0$, the adjoint equation
+Formulate~\eqref{eq:1D_var} as a fixed-horizon autonomous optimal control problem with state $x = (r, y) \in (r_*/2, 2 + \pi/2) \times \R$, compact control set $v \in U := [0, 1]$, dynamics $r' = v$ and $y' = \frac{\sqrt{1-v^2}}{r}$, running payoff $r^3$, initial manifold $M_0 = (r_*/2, 2 + \pi/2) \times \{0\}$ (free $r(0)$, fixed $y(0) = 0$), and terminal manifold $M_1 = (r_*/2, 2 + \pi/2) \times \{\pi/2\}$ (free $r(\pi/2)$, fixed $y(\pi/2) = \pi/2$). Because $U = [0, 1]$ is compact, the dynamics and running payoff are continuous in $(x, v)$ and $C^\infty$ in $x$ uniformly over $v \in U$ (no differentiability in $v$ is required), and the endpoint constraints are smooth manifolds, the Pontryagin Maximum Principle for mixed fixed/free-endpoint problems~\cite[Chapter~22, Theorem~22.26]{Clarke2013} provides multipliers $(\lambda_0, p_y) \ne (0, 0)$ with $\lambda_0 \ge 0$ and $p_y \equiv \lambda \in \R$ constant (since $H$ is independent of $y$), together with an absolutely continuous costate $p_r : [0, \pi/2] \to \R$ satisfying the transversality conditions $p_r(0) = p_r(\pi/2) = 0$ (orthogonal to the tangent lines $\R \times \{0\}$ of $M_0, M_1$), the adjoint equation
 \[
 p_r'(s) = -\frac{\partial H}{\partial r} = -3\lambda_0 r(s)^2 + \lambda \frac{\sqrt{1 - v(s)^2}}{r(s)^2} \quad \text{a.e.},
 \]
@@ -564,9 +588,9 @@ Proposition~\ref{prop:theta_gt_half_pi} contradicts $\mathcal{P}(\alpha) = \pi/2
 \label{fig:theta_bifurcation}
 \end{figure}
 
-\section{Lyapunov-Schmidt Reduction, Tricritical Point, and Needle Comparison}\label{sec:phase}
+\section{Fourth-Order Lyapunov-Schmidt Reduction, Tricritical Point, and Needle Comparison}\label{sec:phase}
 
-\subsection{Complete Lyapunov-Schmidt reduction at \texorpdfstring{$p = p_{\mathrm{loc}}(u)$}{p = p\_loc(u)}}
+\subsection{Fourth-order Lyapunov-Schmidt reduction at \texorpdfstring{$p = p_{\mathrm{loc}}(u)$}{p = p\_loc(u)}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:tricritical}(a,b)]
 Fix $u \in (0, \pi]$ and consider smooth closed unit-speed perturbations of $\Sone \subset \R^d$ at criticality $p = p_{\mathrm{loc}}(u) = 3/S^2$. Aligning the planar rotation so that the critical mode $k = 2$ has tangent-angle perturbation $\varepsilon\cos(2s)$, write a general second-order smooth unit-speed closed expansion as
@@ -577,14 +601,14 @@ where $\alpha_2 : \R/2\pi\Z \to \R$ is the $O(\varepsilon^2)$ in-plane tangent-a
 \begin{enumerate}
 \item \emph{Out-of-plane decoupling:} Reflection across the $(x_1, x_2)$-plane ($\beta_2 \mapsto -\beta_2$) is an exact Euclidean isometry fixing the in-plane curve $\Gamma_\varepsilon^{\parallel}$. Hence $I(\Gamma_\varepsilon, p, u)$ is even in $\beta_2$, so there is zero linear coupling between $\beta_2$ and $(\varepsilon\cos 2s)^2$, and the strictly negative Hessian~\eqref{eq:Q_perp} forces $\beta_2^* \equiv 0$.
 \item \emph{Closure at order $\varepsilon^2$:} Expanding $e^{i(s + \varepsilon\cos 2s + \varepsilon^2 \alpha_2(s))} = e^{is}(1 + i\varepsilon\cos 2s - \frac{\varepsilon^2}{2}\cos^2 2s + i\varepsilon^2\alpha_2(s)) + O(\varepsilon^3)$, note that $e^{is}\cos^2(2s)$ contains only frequencies $1, 5, -3$, whose integrals over $[0, 2\pi]$ vanish. Thus closure $\int_0^{2\pi} T_\varepsilon(s)\dd s = 0$ at order $\varepsilon^2$ forces $\int_0^{2\pi} e^{is}\alpha_2(s)\dd s = 0$, so the $k = 1$ Fourier mode of $\alpha_2$ vanishes identically.
-\item \emph{Fourier selection rule and reflection parity:} In the quartic expansion of $I(\Gamma_\varepsilon, p, u)$, any cross-term linear in $\varepsilon^2 \alpha_2$ multiplies a quadratic expression in $\varepsilon\cos(2s)$, which contains only Fourier frequencies $0$ and $\pm 4$. Frequency $k = 0$ in $\alpha_2$ is a rigid planar rotation (zero energy change), and all frequencies $k \notin \{0, 4\}$ are orthogonal to $\{0, \pm 4\}$ and strictly stabilized by~\eqref{eq:mode_dominance}, forcing their optimal $O(\varepsilon^2)$ amplitudes to vanish. Finally, for $\alpha_2(s) = a_4 \cos(4s) + b_4 \sin(4s)$, the planar isometry $s \mapsto \pi/2 - s$ composed with reflection reverses the sign of $a_4\cos(4s)$ while fixing $\varepsilon\cos(2s)$ and $b_4\sin(4s)$, forcing the linear coupling with $a_4$ to vanish identically (confirmed algebraically below).
+\item \emph{Fourier selection rule and reflection parity:} In the quartic expansion of $I(\Gamma_\varepsilon, p, u)$, any cross-term linear in $\varepsilon^2 \alpha_2$ multiplies a quadratic expression in $\varepsilon\cos(2s)$, which contains only Fourier frequencies $0$ and $\pm 4$. Frequency $k = 0$ in $\alpha_2$ is a rigid planar rotation (zero energy change), and all frequencies $k \notin \{0, 4\}$ are orthogonal to $\{0, \pm 4\}$ and strictly stabilized by~\eqref{eq:mode_dominance}, forcing their optimal $O(\varepsilon^2)$ amplitudes to vanish. Finally, for $\alpha_2(s) = a_4 \cos(4s) + b_4 \sin(4s)$, the planar reflection $s \mapsto \pi/2 - s$ reverses the sign of $a_4\cos(4s)$ while fixing $\varepsilon\cos(2s)$ and $b_4\sin(4s)$, forcing the linear coupling with $a_4$ to vanish identically.
 \end{enumerate}
 
-Consequently, the complete Lyapunov-Schmidt reduction at order $\varepsilon^4$ is achieved exactly by the real-analytic closed unit-speed two-harmonic family
+Consequently, the formal fourth-order Lyapunov-Schmidt reduction is achieved by the explicit real-analytic closed unit-speed two-harmonic family
 \[
 \Gamma_{\varepsilon, b_4}'(s) = i \exp\!\Bigl(i\bigl(s + \varepsilon\cos(2s) + \varepsilon^2 b_4 \sin(4s)\bigr)\Bigr),
 \]
-which is identically closed for all $(\varepsilon, b_4) \in \R^2$ because $\exp(i(\varepsilon\cos 2s + \varepsilon^2 b_4 \sin 4s))$ is $\pi$-periodic (even harmonics only), so multiplying by $e^{is}$ produces strictly odd harmonics with zero mean! Expanding $D_\varepsilon(s) = \Gamma_{\varepsilon, b_4}(s+u) - \Gamma_{\varepsilon, b_4}(s)$ through order $\varepsilon^4$ in Fourier modes yields
+which is identically closed for all $(\varepsilon, b_4) \in \R^2$ because $\exp(i(\varepsilon\cos 2s + \varepsilon^2 b_4 \sin 4s))$ is $\pi$-periodic (even harmonics only), so multiplying by $e^{is}$ produces strictly odd harmonics with zero mean. Moreover, shifting $s \mapsto s + \pi/2$ sends $\varepsilon \mapsto -\varepsilon$ while fixing $\varepsilon^2 b_4 \sin(4s)$, so $I(\Gamma_{\varepsilon, b_4}, p, u)$ is an even real-analytic function of $\varepsilon$. As derived from first principles in Appendix~\ref{app:quartic} (and certified symbolically in exact $\mathbb{Q}[p, S^2, b_4]$ arithmetic by \texttt{verify/verify\_zero\_float.py}), expanding $D_\varepsilon(s) = \Gamma_{\varepsilon, b_4}(s+u) - \Gamma_{\varepsilon, b_4}(s)$ through order $\varepsilon^4$ yields
 \[
 \frac{I(\Gamma_{\varepsilon, b_4}, p, u)}{I(\Sone, p, u)}
 = 1 + \frac{p S^2(p S^2 - 3)}{9}\varepsilon^2 + \bigl(A_4(p, S) b_4^2 + B_4(p, S) b_4 + C_4(p, S)\bigr)\varepsilon^4 + O(\varepsilon^6),
@@ -600,12 +624,12 @@ Evaluating~\eqref{eq:A4_gen}, \eqref{eq:B4_gen}, and~\eqref{eq:C4_gen} at critic
 A_4\!\left(\frac{3}{S^2}, S\right) = \frac{16 S^2(4 S^2 - 5)}{25} < 0, \qquad
 B_4\!\left(\frac{3}{S^2}, S\right) = -\frac{4(122 S^4 - 315 S^2 + 225)}{225},
 \]
-and $C_4(3/S^2, S) = \frac{(2S^2 + 15)(11S^2 - 15)}{450}$. Maximizing the strictly concave quadratic $A_4 b_4^2 + B_4 b_4 + C_4$ gives $b_4^*(u) = -B_4/(2A_4)$ in~\eqref{eq:b4_star} and
+and $C_4(3/S^2, S) = \frac{(2S^2 + 15)(11S^2 - 15)}{450}$. Note that $B_4(3/S^2, S)$ is strictly negative for every $S \in (0, 1]$ because the discriminant of $122 x^2 - 315 x + 225$ is $315^2 - 4 \cdot 122 \cdot 225 = -10575 < 0$, so the $\sin(4s)$ coupling never degenerates. Maximizing the strictly concave quadratic $A_4 b_4^2 + B_4 b_4 + C_4$ gives $b_4^*(u) = -B_4/(2A_4)$ in~\eqref{eq:b4_star} and
 \[
 c_4^{\mathrm{eff}}(u) = C_4 - \frac{B_4^2}{4 A_4}
 = -\frac{(S^2 - 3)(2 S^2 - 3)(14 S^2 - 15)(19 S^2 - 15)}{324\, S^2 (4 S^2 - 5)},
 \]
-whose cleared-denominator polynomial identity is formalized in Lean~4 (\texttt{lyapunov\_\allowbreak schmidt\_\allowbreak effective\_\allowbreak identity}). Since $S^2 - 3 < 0$, $2S^2 - 3 < 0$, $14S^2 - 15 < 0$, and $4S^2 - 5 < 0$ for all $S^2 \in (0, 1]$, we have $\operatorname{sgn}(c_4^{\mathrm{eff}}(u)) = \operatorname{sgn}(15 - 19 S^2)$, establishing~\eqref{eq:u_tri}. Whenever $u \in (0, u_{\mathrm{tri}})$, $c_4^{\mathrm{eff}}(u) > 0$, so for fixed small $\varepsilon_0 > 0$, $I(\Gamma_{\varepsilon_0, b_4^*}, p_{\mathrm{loc}}(u), u) > I(\Sone, p_{\mathrm{loc}}(u), u)$; by continuity in $p$, this strict inequality persists for $p < p_{\mathrm{loc}}(u)$ sufficiently close to $p_{\mathrm{loc}}(u)$, proving $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ strictly.
+whose cleared-denominator polynomial identity is formalized in Lean~4 (\texttt{lyapunov\_\allowbreak schmidt\_\allowbreak effective\_\allowbreak identity}). Since $S^2 - 3 < 0$, $2S^2 - 3 < 0$, $14S^2 - 15 < 0$, and $4S^2 - 5 < 0$ for all $S^2 \in (0, 1]$, we have $\operatorname{sgn}(c_4^{\mathrm{eff}}(u)) = \operatorname{sgn}(15 - 19 S^2)$, establishing~\eqref{eq:u_tri}. Whenever $u \in (0, u_{\mathrm{tri}})$, $c_4^{\mathrm{eff}}(u) > 0$, so for fixed small $\varepsilon_0 > 0$, the explicit closed unit-speed curve $\Gamma_{\varepsilon_0, b_4^*(u)}$ satisfies $I(\Gamma_{\varepsilon_0, b_4^*(u)}, p_{\mathrm{loc}}(u), u) > I(\Sone, p_{\mathrm{loc}}(u), u)$; by continuity in $p$, this strict inequality persists for $p < p_{\mathrm{loc}}(u)$ sufficiently close to $p_{\mathrm{loc}}(u)$, rigorously proving $p_{\mathrm{glob}}(u) < p_{\mathrm{loc}}(u)$ strictly.
 \end{proof}
 
 \subsection{Comparison with the collapsed needle}
@@ -682,7 +706,7 @@ for all $p > -1$, with $\varphi_{\mathrm{int}}(0) = 0$, $\varphi_{\mathrm{int}}(
 \end{proof}
 
 \begin{remark}[Global conjecture for $J_p$]\label{rem:Jp_conj}
-To probe global maximality of $J_p$, we ran multi-start BFGS optimizations (10 random seeds per exponent, 6 even tangent-angle harmonics $\sum_{m=1}^6 c_m \cos(2ms)$, $N = 128$ discretization points) at $p \in \{3.0, 3.3, 3.4, 3.45, 2\sqrt{3}, 3.48, 3.50\}$; no curve exceeded $J_p(\Sone)$ for $p \le 2\sqrt{3}$, whereas smooth loops exceeded $J_p(\Sone)$ immediately above $2\sqrt{3}$. Together with the confirmed Lyapunov-Schmidt supercriticality~\eqref{eq:landau_J_eff} and Theorem~\ref{thm:global_antipodal}, this motivates the conjecture that $p_{\mathrm{glob}}^{\mathrm{int}} = 2\sqrt{3}$ in all dimensions $d \ge 2$.
+As exploratory low-mode numerical evidence, multi-start BFGS optimizations (10 random seeds per exponent, 6 even tangent-angle harmonics $\sum_{m=1}^6 c_m \cos(2ms)$, $N = 128$ quadrature points) at $p \in \{3.0, 3.3, 3.4, 3.45, 2\sqrt{3}, 3.48, 3.50\}$ found no curve exceeding $J_p(\Sone)$ for $p \le 2\sqrt{3}$, whereas smooth loops exceeded $J_p(\Sone)$ immediately above $2\sqrt{3}$. Together with the negative fourth-order reduced coefficient~\eqref{eq:landau_J_eff} and Theorem~\ref{thm:global_antipodal}, this motivates the conjecture that $p_{\mathrm{glob}}^{\mathrm{int}} = 2\sqrt{3}$ in all dimensions $d \ge 2$.
 \end{remark}
 
 \section{Computational Verification Architecture and Methodology}\label{sec:verify}
@@ -707,6 +731,7 @@ To make the rigor of the computer-assisted steps transparent, we summarize the e
 \item \emph{Regime B ($\alpha \in [1/200, 9/10]$):} For each subinterval $[\alpha_0, \alpha_1]$ with midpoint $\alpha_m$ and radius $\rho$, we enclose $\mathcal{P}(\alpha) \in \mathcal{P}(\alpha_m) + [-\rho, \rho]\mathcal{P}'([\alpha_0, \alpha_1])$. Here $\mathcal{P}(\alpha_m)$ is enclosed via exact second-order midpoint Taylor quadrature $\int_{-h}^h \eta(\phi_m + \tau)\dd\tau \in 2h\,\eta(\phi_m) + \frac{h^3}{3}\eta''([\phi_m - h, \phi_m + h])$ using exact 2-jets in $\phi$ on graded rational panels near $\phi = -\pi/2$, while $\mathcal{P}'([\alpha_0, \alpha_1])$ integrates exact 1-jets of $\partial_\alpha(\eta(\alpha, s) + \eta(\alpha, -s))$ over $[0, \pi/2]$.
 \item \emph{Regime C ($M_4$ bound on $[0, 1/20] \times [0, 1]$):} Exact 4-jet arithmetic in $\delta$ is evaluated on the Beltrami-factored form $H(\delta, s) = 2rW + \delta^2(1-s^2)W^2$ across a uniform $32 \times 64$ grid, certifying $M_4 \le 174.97 < 180$.
 \item \emph{Regime IIb ($D(\xi, a) > 0$ on $[6/5, 19/5] \times [0, 1/3]$) and crossover $h(u)$ on $[1, \pi]$:} Adaptive exact-rational bisection certifies strict sign across 3715 boxes (Regime IIb), 500 boxes on $[1, u_*^-]$, 488 boxes on $[u_*^+, \pi]$, and $h' < 0$ on $[u_*^-, u_*^+]$.
+\item \emph{First-principles symbolic quartic derivation:} Inside \texttt{verify/verify\_zero\_float.py}, \texttt{cert\_\allowbreak lyapunov\_\allowbreak schmidt\_\allowbreak symbolic} executes exact multivariate polynomial arithmetic over $\mathbb{Q}[p, S^2, b_4]$ (via \texttt{fractions.Fraction}, zero floats) starting directly from $\exp(i(\varepsilon\cos 2s + \varepsilon^2 b_4 \sin 4s))$, verifying~\eqref{eq:A4_gen} to~\eqref{eq:C4_gen} and integrating them in exact $\mathbb{Q}(\sqrt{3})$ arithmetic at $p = 2\sqrt{3}$ to obtain~\eqref{eq:landau_J_eff}.
 \end{itemize}
 \item \textbf{Independent cross-checks and algebraic Lean~4 layer:} \texttt{verify/hp\_check.py} independently verifies all analytic formulas, $\mathcal{P}(\alpha) > \pi/2$, the explicit subcritical two-harmonic curve at $u = 2.15 \in (u_*, u_{\mathrm{tri}})$ beating $\Sone$ at $p_{\mathrm{loc}}(2.15)$ while $\Gamma_{\mathrm{needle}}$ loses, and all thresholds at 50 decimal digits (\texttt{HP\_ALL\_PASS}). \texttt{tests/test\_all.py} passes under \texttt{pytest -W error} with adversarial negative controls. Finally, \texttt{lean/MeanChordIsoperimetry.lean} (Lean~4.36.0, \texttt{Init}-only, \texttt{-DwarningAsError=true}, axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$) provides a supplementary machine check of twelve exact algebraic factorizations and integer inequality margins used in the proofs (the real analysis and interval quadrature are certified by the Python layers above rather than in Lean).
 \end{enumerate}
@@ -728,12 +753,69 @@ $p_k > p_2$, $[\frac{6}{5}, \frac{19}{5}] \times [0, \frac{1}{3}]$ & 2D entire-s
 Crossover $u_*$ & 1D Iv + $h'$ sign & $u_* \in [2.071124, 2.071125]$ & \texttt{vzf} \\
 Tricritical $u_{\mathrm{tri}}$ & Exact LS + Lean & $S_{\mathrm{tri}}^2 = \frac{15}{19}$, $u_{\mathrm{tri}} \in [2.188233, 2.188234]$ & \texttt{vzf}, Lean \\
 $J_p$ higher modes & Beta reduction + Lean & $25 \cdot 12 < 1024$ & \texttt{vzf}, Lean \\
-$J_p$ LS supercriticality & Exact $\Z$ + Lean & $3 \cdot 55651^2 < 96711^2$ & \texttt{vzf}, Lean \\
+$J_p$ LS fourth-order sign & Exact $\mathbb{Q}(\sqrt{3})$ + Lean & $3 \cdot 55651^2 < 96711^2$ & \texttt{vzf}, Lean \\
+Quartic polys~\eqref{eq:A4_gen} to~\eqref{eq:C4_gen} & Exact $\mathbb{Q}[p,S^2,b_4]$ & Exact match from $e^X$ & \texttt{vzf} \\
 \bottomrule
 \end{tabular}
 \caption{Zero-float interval certifications (\texttt{vzf} denotes \texttt{verify/verify\_zero\_float.py}) and Lean~4.36.0 algebraic theorems matching Sections~\ref{sec:spectral} to~\ref{sec:integrated}.}
 \label{tab:cert_summary}
 \end{table}
+
+\appendix
+\section{First-Principles Derivation of the Quartic Expansion Coefficients}\label{app:quartic}
+
+Here we derive equations~\eqref{eq:A4_gen}, \eqref{eq:B4_gen}, and~\eqref{eq:C4_gen} directly from the closed unit-speed two-harmonic family $\Gamma_{\varepsilon, b}'(s) = i z \exp(X)$, where $z := e^{is}$, $b := b_4$, $t := u/2$, $x := S^2 = \sin^2 t$, and
+\[
+X := i(\varepsilon\cos 2s + \varepsilon^2 b \sin 4s) = \frac{i}{2}\varepsilon(z^2 + z^{-2}) + \frac{b}{2}\varepsilon^2(z^4 - z^{-4}).
+\]
+Expanding $e^X = \sum_{d=0}^4 \varepsilon^d \sum_{n \text{ even}} a_{d, n} z^n + O(\varepsilon^5)$, termwise integration of $\Gamma_{\varepsilon, b}'(s) = i \sum a_{d,n} z^{n+1}$ gives $\Gamma_{\varepsilon, b}(s) = \sum_{d, n} \frac{a_{d,n}}{n+1} z^{n+1}$ (all $n + 1$ are odd, so the curve is identically closed). For each odd integer $m = n + 1$, the chord increment multiplies $z^m$ by $e^{2imt} - 1 = 2i e^{imt}\sin(mt)$. Dividing by the circular chord $D_0(s) = 2i e^{i(s+t)}\sin t$ and setting $\zeta := e^{i(s+t)} = e^{i\phi}$ gives the exact normalized chord series
+\[
+\frac{D_\varepsilon(s)}{D_0(s)} = F(\zeta) := \sum_{d=0}^4 \varepsilon^d F_d(\zeta) + O(\varepsilon^5),
+\qquad
+F_d(\zeta) := \sum_{n \text{ even}} \frac{a_{d, n}}{n + 1} R_{n+1}(x)\, \zeta^n,
+\]
+where $R_m(x) := \sin(mt)/\sin t$ satisfies $R_{-m}(x) = -R_m(x)$ and the odd Chebyshev polynomials
+\[
+R_1 = 1, \quad
+R_3 = 3 - 4x, \quad
+R_5 = 5 - 20x + 16x^2, \quad
+R_7 = 7 - 56x + 112x^2 - 64x^3,
+\]
+with $R_9 = 9 - 120x + 432x^2 - 576x^3 + 256x^4$. Expanding $e^X = 1 + X + \frac{1}{2}X^2 + \frac{1}{6}X^3 + \frac{1}{24}X^4 + O(\varepsilon^5)$ produces the explicit modes $F_0(\zeta) = 1$,
+\begin{align*}
+F_1(\zeta) &= \frac{i}{2}\zeta^{-2} - \frac{i(4x - 3)}{6}\zeta^2, \\
+F_2(\zeta) &= -\frac{1}{4} + \frac{(4b + 1)(4x - 3)}{24}\zeta^{-4} + \frac{(4b - 1)(16x^2 - 20x + 5)}{40}\zeta^4, \\
+F_3(\zeta) &= -\frac{i(4b+1)}{16}\zeta^{-2} - \frac{i(4b-1)(4x-3)}{48}\zeta^2 \\
+&\quad - \frac{i(12b+1)(16x^2 - 20x + 5)}{240}\zeta^{-6} - \frac{i(12b-1)(64x^3 - 112x^2 + 56x - 7)}{336}\zeta^6,
+\end{align*}
+and $F_4(\zeta) = \frac{1 - 16b^2}{64} + \sum_{n \in \{\pm 4, \pm 8\}} \frac{a_{4,n}}{n+1} R_{n+1}(x)\zeta^n$, with $a_{4, \pm 4} = \frac{1 \mp 12b}{96}$ and $a_{4, \pm 8} = \frac{48b^2 \mp 24b + 1}{384}$.
+
+Write $|F(\zeta)|^2 = F(\zeta)\overline{F(\zeta)} = 1 + \sum_{d=1}^4 \varepsilon^d W_d(\zeta) + O(\varepsilon^5)$, where $W_d(\zeta) = \sum_{j=0}^d F_j(\zeta)\overline{F_{d-j}(\zeta)}$ is real on $|\zeta| = 1$. Multiplying out the finite Laurent sums yields the compact trigonometric formulas (with $\zeta = e^{i\phi}$)
+\begin{align*}
+W_1(\zeta) &= \frac{4}{3} x \sin(2\phi), \\
+W_2(\zeta) &= \frac{2x(2x - 3)}{9} + \frac{2x(4b - 1)(6x - 5)}{15}\cos(4\phi), \\
+W_3(\zeta) &= -\frac{8x\bigl(b(4x^2 - 8x + 5) - x^2 + 2x\bigr)}{15}\sin(2\phi) + c_{3,6}(b, x)\sin(6\phi),
+\end{align*}
+where the $\sin(6\phi)$ harmonic of $W_3$ is orthogonal to $W_1$ and drops out of all spatial averages $\langle \cdot \rangle := \frac{1}{2\pi}\int_0^{2\pi}(\cdot)\dd\phi$. Using $\langle \sin^2(2\phi)\rangle = 1/2$, $\langle \sin^2(2\phi)\cos(4\phi)\rangle = -1/4$, $\langle \cos^2(4\phi)\rangle = 1/2$, $\langle \sin^4(2\phi)\rangle = 3/8$, and computing the constant term $\langle W_4 \rangle = 2\,\mathrm{Re}\,F_4[0] + \sum_n (2\,\mathrm{Re}(F_1[n]\overline{F_3[n]}) + |F_2[n]|^2)$ directly gives the exact spatial averages:
+\begin{align*}
+\langle W_2 \rangle &= \frac{2x(2x - 3)}{9}, \qquad
+\langle W_1^2 \rangle = \frac{8x^2}{9}, \qquad
+\langle W_1^4 \rangle = \frac{32x^4}{27}, \\
+\langle W_1^2 W_2 \rangle &= -\frac{32 b x^3 (6x - 5)}{135} + \frac{8 x^3 (38x - 45)}{405}, \\
+\langle 2 W_1 W_3 + W_2^2 \rangle &= \frac{32 b^2 x^2 (6x - 5)^2}{225} - \frac{16 b x^2 (76x^2 - 140x + 75)}{225} \\
+&\quad + \frac{2 x^2 (1244x^2 - 2580x + 675)}{2025}, \\
+\langle W_4 \rangle &= \frac{8 b^2 x (72x^3 - 180x^2 + 170x - 75)}{225} \\
+&\quad - \frac{16 b x^2 (6x^2 - 15x + 10)}{75} + \frac{2 x^2 (6x^2 - 15x + 10)}{75}.
+\end{align*}
+Finally, inserting $W = \sum_{d=1}^4 \varepsilon^d W_d$ into the binomial expansion
+\[
+\langle (1 + W)^{p/2} \rangle = 1 + \varepsilon^2\!\left(\frac{p}{2}\langle W_2\rangle + \frac{p(p-2)}{8}\langle W_1^2\rangle\right) + \varepsilon^4\mathcal{C}_4(p, x, b) + O(\varepsilon^6),
+\]
+where
+\[
+\mathcal{C}_4 = \frac{p}{2}\langle W_4\rangle + \frac{p(p-2)}{8}\langle 2W_1 W_3 + W_2^2\rangle + \frac{p(p-2)(p-4)}{16}\langle W_1^2 W_2\rangle + \frac{p(p-2)(p-4)(p-6)}{384}\langle W_1^4\rangle,
+\]
+and collecting powers of $b^2$, $b^1$, and $b^0$ produces the exact quadratic coefficient $\frac{p x(p x - 3)}{9}$ and the exact quartic polynomials $A_4(p, S)$, $B_4(p, S)$, and $C_4(p, S)$ in~\eqref{eq:A4_gen}, \eqref{eq:B4_gen}, and~\eqref{eq:C4_gen}. Every step of this derivation is independently reproduced in exact $\mathbb{Q}[p, x, b]$ arithmetic by \texttt{cert\_\allowbreak lyapunov\_\allowbreak schmidt\_\allowbreak symbolic} inside \texttt{verify/verify\_zero\_float.py}.
 
 \begin{thebibliography}{9}
 
@@ -752,6 +834,12 @@ Graduate Texts in Mathematics, vol.~264, Springer, London, 2013.
 P.~Exner,
 \textit{An isoperimetric problem for leaky loops and related mean-chord inequalities},
 Journal of Mathematical Physics \textbf{46} (2005), 062105.
+
+\bibitem{Exner2008}
+P.~Exner,
+\textit{Leaky quantum graphs: a review},
+in: \textit{Analysis on Graphs and Its Applications},
+Proceedings of Symposia in Pure Mathematics, vol.~77, American Mathematical Society, Providence, RI, 2008, pp.~523 to 564. (arXiv:0710.5903.)
 
 \bibitem{EHL2006}
 P.~Exner, E.~M.~Harrell, and M.~Loss,
