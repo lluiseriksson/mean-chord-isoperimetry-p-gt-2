@@ -55,16 +55,18 @@ def make_phase_diagram():
 
     u_star = 2.071124505579257
     p_star = 3.0 / np.sin(u_star / 2.0) ** 2
+    u_tri = 2.0 * np.arcsin(np.sqrt(15.0 / 19.0))
+    p_tri = 19.0 / 5.0
 
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    fig, ax = plt.subplots(figsize=(6.6, 4.3))
     # Shaded regions
     ax.axhspan(0, 2.0, color="#d8f3dc", alpha=0.65, label=r"Global circular maximality ($p \leq 2$, EHL 2006)")
     ax.fill_between(u_frac, p_loc, 13.5, color="#ffd6d6", alpha=0.55,
-                    label=r"Local instability: EHL Thm. 5.1 refuted ($p > p_{\mathrm{loc}}(u)$)")
+                    label=r"Local instability: $C^1$ stability fails ($p > p_{\mathrm{loc}}(u)$)")
     mask_first = u <= u_star
     ax.fill_between(u_frac[mask_first], p_needle[mask_first], np.minimum(p_loc[mask_first], 13.5),
                     color="#fff3b0", alpha=0.70,
-                    label=r"First-order global failure ($p_{\mathrm{needle}}(u) < p < p_{\mathrm{loc}}(u)$)")
+                    label=r"Needle beats circle below $p_{\mathrm{loc}}(u)$ ($u < u_*$)")
 
     # Curves
     ax.plot(u_frac, p_loc, color="#c1121f", lw=2.2, label=r"$p_{\mathrm{loc}}(u) = p_2(u) = 3/\sin^2(u/2)$")
@@ -77,16 +79,23 @@ def make_phase_diagram():
             label=r"Proved global antipodal maximality ($u=\pi, p \leq 3$)")
     ax.scatter([1.0], [3.0], color="#1b4332", s=50, zorder=6)
     ax.annotate(r"$(u=\pi,\, p_{\mathrm{glob}}=p_{\mathrm{loc}}=3)$",
-                xy=(1.0, 3.0), xytext=(0.71, 2.35),
+                xy=(1.0, 3.0), xytext=(0.68, 2.25),
                 arrowprops=dict(arrowstyle="->", color="#1b4332", lw=1.1),
-                fontsize=8.5, color="#1b4332", fontweight="bold")
+                fontsize=8.3, color="#1b4332", fontweight="bold")
 
     # Crossover point (u_*, p_*)
-    ax.scatter([u_star / np.pi], [p_star], color="#003049", s=50, zorder=6)
-    ax.annotate(r"Crossover $(u_*/\pi \approx 0.659,\, p_* \approx 4.055)$",
-                xy=(u_star / np.pi, p_star), xytext=(0.48, 8.6),
+    ax.scatter([u_star / np.pi], [p_star], color="#003049", s=48, zorder=6)
+    ax.annotate(r"Needle crossover $(u_*/\pi \approx 0.659,\, p_* \approx 4.055)$",
+                xy=(u_star / np.pi, p_star), xytext=(0.35, 8.6),
                 arrowprops=dict(arrowstyle="->", color="#003049", lw=1.1),
-                fontsize=8.5, color="#003049")
+                fontsize=8.2, color="#003049")
+
+    # Tricritical point (u_tri, p_tri = 3.8)
+    ax.scatter([u_tri / np.pi], [p_tri], color="#7b2cbf", s=55, marker="D", zorder=7)
+    ax.annotate(r"Tricritical $(u_{\mathrm{tri}}/\pi \approx 0.697,\, p_{\mathrm{tri}}=19/5)$",
+                xy=(u_tri / np.pi, p_tri), xytext=(0.45, 6.2),
+                arrowprops=dict(arrowstyle="->", color="#7b2cbf", lw=1.1),
+                fontsize=8.2, color="#7b2cbf", fontweight="bold")
 
     ax.set_xlim(0.22, 1.02)
     ax.set_ylim(0.0, 13.0)
@@ -151,13 +160,13 @@ def make_theta_and_bifurcation():
 
     ax1.axhline(0.0, color="black", lw=0.9, ls="--")
     ax1.plot(alphas, th_28, color="#2a9d8f", lw=1.6, ls=":", label=r"$p = 2.80$")
-    ax1.plot(alphas, th_30, color="#1b4332", lw=2.3, label=r"$p = 3.00$ ($\Theta(\alpha) > \pi/2$)")
+    ax1.plot(alphas, th_30, color="#1b4332", lw=2.3, label=r"$p = 3.00$ ($\mathcal{P}(\alpha, 3) > \pi/2$)")
     ax1.plot(alphas, th_305, color="#e76f51", lw=1.7, ls="-.", label=r"$p = 3.05$ (crosses $0$)")
     ax1.plot(alphas, th_310, color="#c1121f", lw=1.7, ls="--", label=r"$p = 3.10$ (crosses $0$)")
     ax1.set_xlim(0.0, 1.0)
     ax1.set_ylim(-0.025, 0.045)
     ax1.set_xlabel(r"Radius ratio $\alpha = r_{\min}/r_{\max}$")
-    ax1.set_ylabel(r"Period deficit $\Theta(\alpha, p) - \pi/2$")
+    ax1.set_ylabel(r"Period deficit $\mathcal{P}(\alpha, p) - \pi/2$")
     ax1.set_title(r"(a) Period function obstruction at $p = 3$")
     ax1.grid(True, alpha=0.25, ls=":")
     ax1.legend(loc="upper right", fontsize=8.0, framealpha=0.92)

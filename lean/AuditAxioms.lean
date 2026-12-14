@@ -9,4 +9,6 @@ import MeanChordIsoperimetry
 #print axioms MeanChordIsoperimetry.integrated_higher_mode_p_margin
 #print axioms MeanChordIsoperimetry.landau_pointwise_supercritical
 #print axioms MeanChordIsoperimetry.landau_integrated_supercritical
+#print axioms MeanChordIsoperimetry.landau_integrated_effective_supercritical
+#print axioms MeanChordIsoperimetry.lyapunov_schmidt_effective_identity
 #print axioms MeanChordIsoperimetry.mode_dominance_c4_min_exact

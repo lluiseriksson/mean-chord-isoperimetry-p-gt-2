@@ -193,10 +193,77 @@ def check_thresholds_and_crossover() -> None:
           f"p_needle^int = {mp.nstr(p_n_int, 18)}, u_* = {mp.nstr(u_star, 18)}, p(u_*) = {mp.nstr(p_star, 18)}")
 
 
+def eval_2harmonic_curve_I(eps: mp.mpf, b4: mp.mpf, p: mp.mpf, u: mp.mpf, N: int = 128) -> mp.mpf:
+    """
+    Evaluate I(Gamma_{eps,b4}, p, u) at 50 digits for the exact real-analytic closed unit-speed curve
+      Gamma'_{eps,b4}(s) = i * exp(i * (s + eps * cos(2s) + eps^2 * b4 * sin(4s))).
+    Since exp(i*(eps*cos(2s) + eps^2*b4*sin(4s))) is pi-periodic (even harmonics only),
+    multiplying by exp(i*s) yields strictly odd harmonics (2m+1)*s, so closure is exact for all eps, b4.
+    """
+    ds = 2 * mp.pi / N
+    # Compute Fourier coefficients of T(s) = i*exp(i*theta(s)) on uniform N-point grid (exponentially accurate)
+    T_vals = [mp.j * mp.exp(mp.j * (k * ds + eps * mp.cos(2 * k * ds) + eps ** 2 * b4 * mp.sin(4 * k * ds))) for k in range(N)]
+    # Exact DFT on odd modes q in [-M, M]
+    M = 32
+    d_coeffs = []
+    for q in range(-M, M + 1):
+        if q % 2 == 0:
+            continue
+        # c_q = (1/N) sum_{k=0}^{N-1} T_k exp(-i q k ds)
+        cq = mp.fsum(T_vals[k] * mp.exp(-mp.j * q * k * ds) for k in range(N)) / N
+        # Antiderivative G_q = c_q / (i q), chord D_q = G_q * (exp(i q u) - 1)
+        dq = cq / (mp.j * q) * (mp.exp(mp.j * q * u) - 1)
+        d_coeffs.append((q, dq))
+    total = mp.mpf(0)
+    for k in range(N):
+        s_val = k * ds
+        z = mp.fsum(dq * mp.exp(mp.j * q * s_val) for q, dq in d_coeffs)
+        total += abs(z) ** p
+    return total * ds
+
+
+def check_lyapunov_schmidt_and_tricritical() -> None:
+    # 1) Antipodal u = pi, p = 3: optimal slaved mode b4* = -4/9 gives c4_eff = -2/81
+    eps = mp.mpf("0.005")
+    b4_pi = -mp.mpf(4) / 9
+    I0_3 = 16 * mp.pi
+    I_pi = eval_2harmonic_curve_I(eps, b4_pi, mp.mpf(3), mp.pi, N=64)
+    c4_eff_pi_num = ((I_pi - I0_3) / I0_3) / (eps ** 4)
+    c4_eff_pi_exact = -mp.mpf(2) / 81
+    assert abs(c4_eff_pi_num - c4_eff_pi_exact) < mp.mpf("1e-4")
+
+    # 2) Subcritical window u = 2.15 in (u_*, u_tri): needle FAILS at p_loc(2.15),
+    #    yet the 2-harmonic slaved curve STRICTLY BEATS the circle at p = p_loc(2.15)!
+    u = mp.mpf("2.15")
+    S = mp.sin(u / 2)
+    p_loc = 3 / (S ** 2)
+    I0 = 2 * mp.pi * (2 * S) ** p_loc
+    I_needle = 2 * ((mp.pi - u) * u ** p_loc + u ** (p_loc + 1) / (p_loc + 1))
+    assert I_needle < I0, "Expected needle < circle at u = 2.15"
+    A_crit = 16 * S ** 2 * (4 * S ** 2 - 5) / 25
+    B_crit = -4 * (122 * S ** 4 - 315 * S ** 2 + 225) / 225
+    b4_opt = -B_crit / (2 * A_crit)
+    c4_eff_exact = -(S ** 2 - 3) * (2 * S ** 2 - 3) * (14 * S ** 2 - 15) * (19 * S ** 2 - 15) / (324 * S ** 2 * (4 * S ** 2 - 5))
+    assert c4_eff_exact > 0
+    eps_sub = mp.mpf("0.02")
+    I_sub = eval_2harmonic_curve_I(eps_sub, b4_opt, p_loc, u, N=64)
+    assert I_sub > I0, "Subcritical 2-harmonic curve must strictly beat circle at p = p_loc(2.15)"
+    c4_sub_num = ((I_sub - I0) / I0) / (eps_sub ** 4)
+    assert abs(c4_sub_num - c4_eff_exact) < mp.mpf("1e-4")
+
+    # 3) Integrated J_p at p = 2*sqrt(3): c4_int_eff = (55651*sqrt(3) - 96711)/43983 < 0
+    c4_int_eff = (55651 * mp.sqrt(3) - 96711) / 43983
+    assert c4_int_eff < mp.mpf("-0.00729")
+    print(f"[PASS] 50-dps Lyapunov-Schmidt: u=pi c4_eff={mp.nstr(c4_eff_pi_num, 8)} == -2/81; "
+          f"u=2.15 subcritical beats circle (+{mp.nstr(c4_sub_num, 8)}*eps^4 while needle loses); "
+          f"J_p c4_int_eff={mp.nstr(c4_int_eff, 8)}")
+
+
 def main() -> int:
     check_theta_50dps()
     check_spectral_and_mode_dominance()
     check_explicit_counterexamples_and_landau()
+    check_lyapunov_schmidt_and_tricritical()
     check_thresholds_and_crossover()
     print("HP_ALL_PASS")
     return 0

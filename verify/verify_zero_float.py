@@ -908,12 +908,26 @@ def cert_integrated_and_landau() -> None:
     assert 25 * 3 < 16 * 16
     assert 450 - 270 - 44 == 136 and 136 > 0
     assert 3 * (9479 ** 2) < 18091 ** 2
-    landau_J = (Iv.from_int(9479) * THREE.sqrt() - Iv.from_int(18091)) / Iv.from_int(8775)
-    assert landau_J.hi < 0
+    landau_J_raw = (Iv.from_int(9479) * THREE.sqrt() - Iv.from_int(18091)) / Iv.from_int(8775)
+    assert landau_J_raw.hi < 0
+    # Exact Lyapunov-Schmidt reduced quartic coefficient for J_p at p = 2*sqrt(3):
+    # c4_int_eff = (55651*sqrt(3) - 96711) / 43983 < 0  <=>  3 * 55651^2 < 96711^2
+    assert 3 * (55651 ** 2) < 96711 ** 2
+    landau_J_eff = (Iv.from_int(55651) * THREE.sqrt() - Iv.from_int(96711)) / Iv.from_int(43983)
+    assert landau_J_eff.hi < 0
+    # Tricritical point S_tri^2 = 15/19, p_loc(u_tri) = 19/5, u_tri = 2*arcsin(sqrt(15/19)):
+    # Certify u_tri in [2188233/1000000, 2188234/1000000] > u_*^+ = 2071125/1000000
+    s_tri_sq = Iv.from_rat(15, 19)
+    u_tri_lo = Iv.from_rat(2188233, 1000000)
+    u_tri_hi = Iv.from_rat(2188234, 1000000)
+    assert iv_sin(u_tri_lo * Iv.from_rat(1, 2)).square().hi < s_tri_sq.lo
+    assert iv_sin(u_tri_hi * Iv.from_rat(1, 2)).square().lo > s_tri_sq.hi
+    assert 2188233 > 2071125
     assert 355 ** 3 < 32 * (113 ** 3)
     print(
-        f"[PASS] Integrated J_p & Landau: 75 < 256 (higher modes), "
-        f"3*9479^2 = {3 * 9479 ** 2} < {18091 ** 2} = 18091^2 (Landau J_p in {landau_J.to_dec(8)})"
+        f"[PASS] Integrated J_p & Lyapunov-Schmidt: 75 < 256 (higher modes), "
+        f"c4_int_eff in {landau_J_eff.to_dec(8)} (3*55651^2 < 96711^2), "
+        f"u_tri in [2.188233, 2.188234] > u_*^+ = 2.071125"
     )
 
 

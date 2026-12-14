@@ -195,10 +195,118 @@ theorem landau_pointwise_supercritical (p q : Int) (hp0 : 0 ≤ p) (hpq : p ≤ 
   rw [e1, e2, e3, e4]
   omega
 
-/-- Exact supercritical 4th-order Landau negativity for integrated J_p at p = 2*sqrt(3):
-    (9479 * sqrt(3) - 18091) / 8775 < 0  <=>  3 * 9479^2 < 18091^2. -/
+/-- Exact supercritical 4th-order Landau negativity for integrated J_p at p = 2*sqrt(3)
+    along the single-mode ansatz: (9479 * sqrt(3) - 18091) / 8775 < 0. -/
 theorem landau_integrated_supercritical : 3 * 9479 ^ 2 < 18091 ^ 2 := by
   decide
+
+/-- Exact Lyapunov-Schmidt effective quartic negativity for integrated J_p at p = 2*sqrt(3)
+    after slaving the unique resonant mode sin(4s):
+    (55651 * sqrt(3) - 96711) / 43983 < 0  <=>  3 * 55651^2 < 96711^2. -/
+theorem landau_integrated_effective_supercritical : 3 * 55651 ^ 2 < 96711 ^ 2 := by
+  decide
+
+/-- Exact Lyapunov-Schmidt effective quartic algebraic identity at criticality p = 3 / x (x = S^2):
+    Cleared-denominator identity for C_crit - B_crit^2 / (4 * A_crit) =
+      -(x - 3) * (2*x - 3) * (14*x - 15) * (19*x - 15) / (324 * x * (4*x - 5)).
+    With A = 16*x*(4*x-5)/25, B = -4*(122*x^2-315*x+225)/225, C = (2*x+15)*(11*x-15)/450,
+    multiplying both sides by 8100 * x * (4*x - 5) gives the exact integer polynomial identity
+    valid for all x : Int (hence over every commutative ring). -/
+private theorem mul_coeff (a b c : Int) (h : a * b = c) (y : Int) : a * (b * y) = c * y := by
+  rw [← Int.mul_assoc, h]
+
+theorem lyapunov_schmidt_effective_identity (x : Int) :
+    (2 * x + 15) * (11 * x - 15) * (18 * x * (4 * x - 5))
+      - (122 * x * x - 315 * x + 225) * (122 * x * x - 315 * x + 225)
+    = -25 * (x - 3) * (2 * x - 3) * (14 * x - 15) * (19 * x - 15) := by
+  have h1 : (2 * x + 15) * (11 * x - 15) = (22 * x + 135) * x - 225 := by
+    simp only [Int.add_mul, Int.mul_sub]
+    have e1 : 2 * x * (11 * x) = 22 * x * x := by
+      rw [Int.mul_assoc, Int.mul_left_comm x 11 x, mul_coeff 2 11 22 rfl, ← Int.mul_assoc]
+    have e2 : 2 * x * 15 = 30 * x := by rw [Int.mul_comm _ 15, mul_coeff 15 2 30 rfl]
+    have e3 : 15 * (11 * x) = 165 * x := mul_coeff 15 11 165 rfl x
+    rw [e1, e2, e3]; omega
+  have h2 : 18 * x * (4 * x - 5) = (72 * x - 90) * x := by
+    simp only [Int.sub_mul, Int.mul_sub]
+    have e1 : 18 * x * (4 * x) = 72 * x * x := by
+      rw [Int.mul_assoc, Int.mul_left_comm x 4 x, mul_coeff 18 4 72 rfl, ← Int.mul_assoc]
+    have e2 : 18 * x * 5 = 90 * x := by rw [Int.mul_comm _ 5, mul_coeff 5 18 90 rfl]
+    rw [e1, e2]
+  have quad_mul : ∀ (a b c d : Int),
+      (a * x + b) * (c * x + d) = (a * c * x + (a * d + b * c)) * x + b * d := by
+    intro a b c d
+    simp only [Int.add_mul, Int.mul_add]
+    have q1 : a * x * (c * x) = a * c * x * x := by
+      rw [Int.mul_assoc a x (c * x), Int.mul_left_comm x c x, ← Int.mul_assoc a c (x * x), ← Int.mul_assoc (a * c) x x]
+    have q2 : a * x * d = a * d * x := by
+      rw [Int.mul_assoc a x d, Int.mul_comm x d, ← Int.mul_assoc a d x]
+    have q3 : b * (c * x) = b * c * x := (Int.mul_assoc b c x).symm
+    rw [q1, q2, q3]; omega
+  have poly2_mul : ∀ (a2 a1 a0 b2 b1 b0 : Int),
+      ((a2 * x + a1) * x + a0) * ((b2 * x + b1) * x + b0) =
+      ((((a2 * b2 * x + (a2 * b1 + a1 * b2)) * x + (a2 * b0 + a1 * b1 + a0 * b2)) * x
+        + (a1 * b0 + a0 * b1)) * x + a0 * b0) := by
+    intro a2 a1 a0 b2 b1 b0
+    have hP : ((a2 * x + a1) * x + a0) * ((b2 * x + b1) * x + b0) =
+        (((a2 * x + a1) * (b2 * x + b1)) * x + ((a2 * x + a1) * b0 + a0 * (b2 * x + b1))) * x + a0 * b0 := by
+      exact quad_mul (a2 * x + a1) a0 (b2 * x + b1) b0
+    rw [hP, quad_mul a2 a1 b2 b1]
+    simp only [Int.add_mul, Int.mul_add]
+    have s1 : a2 * x * b0 = a2 * b0 * x := by rw [Int.mul_assoc, Int.mul_comm x b0, ← Int.mul_assoc]
+    have s2 : a0 * (b2 * x) = a0 * b2 * x := (Int.mul_assoc a0 b2 x).symm
+    rw [s1, s2]
+    omega
+  have hlhs_form : (2 * x + 15) * (11 * x - 15) * (18 * x * (4 * x - 5)) =
+      ((22 * x + 135) * x + (-225)) * ((72 * x + (-90)) * x + 0) := by
+    rw [h1, h2]
+    have ha : (22 * x + 135) * x - 225 = (22 * x + 135) * x + (-225) := by omega
+    have hb : (72 * x - 90) * x = (72 * x + (-90)) * x + 0 := by
+      have hc : 72 * x - 90 = 72 * x + (-90) := by omega
+      rw [hc, Int.add_zero]
+    rw [ha, hb]
+  have h3_form : (122 * x * x - 315 * x + 225) * (122 * x * x - 315 * x + 225) =
+      ((122 * x + (-315)) * x + 225) * ((122 * x + (-315)) * x + 225) := by
+    have e : 122 * x * x - 315 * x + 225 = (122 * x + (-315)) * x + 225 := by
+      simp only [Int.add_mul, Int.neg_mul]; omega
+    rw [e]
+  have hr1 : (x - 3) * (2 * x - 3) = (2 * x + (-9)) * x + 9 := by
+    have ea : x - 3 = 1 * x + (-3) := by omega
+    have eb : 2 * x - 3 = 2 * x + (-3) := by omega
+    rw [ea, eb, quad_mul 1 (-3) 2 (-3)]
+    rfl
+  have hr2 : (14 * x - 15) * (19 * x - 15) = (266 * x + (-495)) * x + 225 := by
+    have ea : 14 * x - 15 = 14 * x + (-15) := by omega
+    have eb : 19 * x - 15 = 19 * x + (-15) := by omega
+    rw [ea, eb, quad_mul 14 (-15) 19 (-15)]
+    rfl
+  have hrhs_form : -25 * (x - 3) * (2 * x - 3) * (14 * x - 15) * (19 * x - 15) =
+      ((-50 * x + 225) * x + (-225)) * ((266 * x + (-495)) * x + 225) := by
+    have a : -25 * (x - 3) * (2 * x - 3) * (14 * x - 15) * (19 * x - 15) =
+        ((-25) * ((x - 3) * (2 * x - 3))) * ((14 * x - 15) * (19 * x - 15)) := by
+      simp only [Int.mul_assoc]
+    rw [a, hr1, hr2]
+    have sc : (-25) * ((2 * x + (-9)) * x + 9) = (-50 * x + 225) * x + (-225) := by
+      simp only [Int.mul_add, Int.add_mul]
+      have c1 : (-25 : Int) * (2 * x * x) = -50 * x * x := by
+        rw [Int.mul_assoc 2 x x, mul_coeff (-25) 2 (-50) rfl, ← Int.mul_assoc]
+      have c2 : (-25 : Int) * ((-9) * x) = 225 * x := mul_coeff (-25) (-9) 225 rfl x
+      rw [c1, c2]; omega
+    rw [sc]
+  rw [hlhs_form, h3_form, hrhs_form, poly2_mul, poly2_mul, poly2_mul]
+  have k : ∀ (a4 a3 a2 a1 a0 b4 b3 b2 b1 b0 : Int),
+      a4 = b4 → a3 = b3 → a2 = b2 → a1 = b1 → a0 = b0 →
+      ((((a4 * x + a3) * x + a2) * x + a1) * x + a0) =
+      ((((b4 * x + b3) * x + b2) * x + b1) * x + b0) := by
+    intro a4 a3 a2 a1 a0 b4 b3 b2 b1 b0 h4 h3' h2' h1' h0'
+    rw [h4, h3', h2', h1', h0']
+  have sub_horner : ∀ (a4 a3 a2 a1 a0 b4 b3 b2 b1 b0 : Int),
+      ((((a4 * x + a3) * x + a2) * x + a1) * x + a0) -
+      ((((b4 * x + b3) * x + b2) * x + b1) * x + b0) =
+      (((((a4 - b4) * x + (a3 - b3)) * x + (a2 - b2)) * x + (a1 - b1)) * x + (a0 - b0)) := by
+    intro a4 a3 a2 a1 a0 b4 b3 b2 b1 b0
+    simp only [Int.sub_mul, Int.add_mul]; omega
+  rw [sub_horner]
+  exact k _ _ _ _ _ _ _ _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Exact small-u Regime IIa Maclaurin leading coefficient for mode dominance:
     (1/45) * (8/9)^2 * (5/9) = 64 / 6561. -/

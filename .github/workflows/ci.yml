@@ -58,7 +58,7 @@ jobs:
           audit = pathlib.Path("audit_out.txt").read_text(encoding="utf-8")
           allowed = {"propext", "Quot.sound"}
           lines = [l.strip() for l in audit.splitlines() if l.strip()]
-          assert len(lines) == 10, f"Expected 10 audited theorems, got {len(lines)}"
+          assert len(lines) == 12, f"Expected 12 audited theorems, got {len(lines)}"
           for line in lines:
               if "does not depend on any axioms" in line:
                   continue

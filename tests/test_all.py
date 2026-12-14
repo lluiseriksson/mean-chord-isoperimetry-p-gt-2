@@ -97,5 +97,16 @@ def test_theta_negative_control_p_above_3():
     assert hpc.theta_hp(mp.mpf("0.2"), mp.mpf("3.05")) > half_pi
 
 
+def test_tricritical_subcritical_and_supercritical_controls():
+    # Adversarial negative control: verify exact sign flip of c4_eff across S^2 = 15/19
+    mp.mp.dps = 50
+    def c4_eff(S_sq):
+        return -(S_sq - 3) * (2 * S_sq - 3) * (14 * S_sq - 15) * (19 * S_sq - 15) / (324 * S_sq * (4 * S_sq - 5))
+    assert c4_eff(mp.mpf(15) / 19) == 0
+    assert c4_eff(mp.mpf(14) / 19) > 0  # subcritical for S^2 < 15/19
+    assert c4_eff(mp.mpf(16) / 19) < 0  # supercritical for S^2 > 15/19
+    assert c4_eff(mp.mpf(1)) == -mp.mpf(2) / 81  # antipodal u = pi
+
+
 def test_hp_check_50dps_full():
     assert hpc.main() == 0
